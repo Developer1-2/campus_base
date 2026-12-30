@@ -15,10 +15,10 @@ class Settings(BaseSettings):
     secret_key: str = get_env("SECRET_KEY")
     algorithm: str = get_env("ALGORITHM", "HS256")   # <-- add this
     access_token_expire_minutes: int = int(get_env("ACCESS_TOKEN_EXPIRE_MINUTES", "60"))
-    cors_allowed_origins: str = get_env("CORS_ALLOWED_ORIGINS", "http://localhost:5500,http://127.0.0.1:5500,http://localhost:3000,http://127.0.0.1:3000")
+    cors_allowed_origins: str = get_env("CORS_ALLOWED_ORIGINS", "https://campus-base.onrender.com,http://127.0.0.1:5500,http://localhost:3000,http://127.0.0.1:3000")
     cookie_samesite: str = get_env("COOKIE_SAMESITE", "lax")
     cookie_secure: bool = get_env("COOKIE_SECURE", "false").lower() == "true"
-    frontend_url: str = get_env("FRONTEND_URL", "http://localhost:5500")
+    frontend_url: str = get_env("FRONTEND_URL", "https://campus-base.onrender.com")
     eversend_api_base_url: str = get_env("EVERSEND_API_BASE_URL", "https://api.eversend.co/v1")
     eversend_client_id: str | None = get_env("EVERSEND_CLIENT_ID")
     eversend_client_secret: str | None = get_env("EVERSEND_CLIENT_SECRET")
@@ -27,7 +27,7 @@ class Settings(BaseSettings):
     # Admin credentials (optional) - load from .env
     admin_email: str | None = get_env("ADMIN_EMAIL")
     admin_password: str | None = get_env("ADMIN_PASSWORD")
-    admin_phone: str | None = get_env("ADMIN_PHONE", "0000000000")
+    admin_phone: str | None = get_env("ADMIN_PHONE", "0764230279")
     admin_name: str | None = get_env("ADMIN_NAME", "Administrator")
     # Email/SMTP configuration
     smtp_host: str = get_env("SMTP_HOST", "localhost")
