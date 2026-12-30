@@ -213,7 +213,7 @@ def google_login():
         raise HTTPException(status_code=status.HTTP_500_INTERNAL_SERVER_ERROR, detail="Google OAuth is not configured")
 
     state = secrets.token_urlsafe(32)
-    callback_url = settings.google_redirect_uri or "http://localhost:8000/api/auth/google/callback"
+    callback_url = settings.google_redirect_uri or "https://campus-base.onrender.com/api/auth/google/callback"
     params = {
         "client_id": settings.google_client_id,
         "redirect_uri": callback_url,
@@ -250,7 +250,7 @@ def google_callback(request: Request, code: str | None = None, state: str | None
     if not state or not cookie_state or state != cookie_state:
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Google OAuth state mismatch or missing")
 
-    callback_url = settings.google_redirect_uri or "http://localhost:8000/api/auth/google/callback"
+    callback_url = settings.google_redirect_uri or "https://campus-base.onrender.com/api/auth/google/callback"
     token_data = _fetch_json(
         "https://oauth2.googleapis.com/token",
         {
