@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Campusly — Order confirmed</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/dist/tabler-icons.min.css">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  :root { --blue: #8ECAE6; --blue-deep: #4FA9D6; --navy: #023047; --navy-soft: #0B4A66; --gray: #E0E0E0; --ink: #0B2635; --green: #2A9D5C; }
+  * { font-family: 'Inter', sans-serif; }
+  .font-display { font-family: 'Fraunces', serif; }
+  .font-mono { font-family: 'IBM Plex Mono', monospace; }
+  body { background: #FAFCFD; color: var(--ink); }
+  a, button { transition: all 0.15s ease; }
+  .focus-ring:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .pop-in { animation: popIn 0.5s cubic-bezier(.2,.9,.3,1.2) both; }
+    @keyframes popIn { from { opacity: 0; transform: scale(0.85); } to { opacity: 1; transform: scale(1); } }
+    .fade-up { animation: fadeUp 0.5s ease both; animation-delay: 0.15s; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+  }
+</style>
+</head>
+<body class="antialiased">
+
+<header class="px-6 py-4">
+  <a href="landing-page.html" class="focus-ring flex items-center gap-2 w-fit">
+    <div class="w-8 h-8 rounded-lg flex items-center justify-center font-display font-semibold text-white text-sm" style="background: var(--navy);">C</div>
+    <span class="font-display text-lg font-medium" style="color: var(--navy);">Campusly</span>
+  </a>
+</header>
+
+<main class="max-w-xl mx-auto px-6 py-14 text-center">
+
+  <div class="pop-in w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6" style="background: #E9F6EE;">
+    <i class="ti ti-check text-3xl" style="color: var(--green);" aria-hidden="true"></i>
+  </div>
+
+  <div class="fade-up">
+    <h1 class="font-display text-3xl font-medium mb-2" style="color: var(--navy);">Order confirmed</h1>
+    <p class="text-sm mb-8" style="color: var(--navy-soft);">
+      Your payment went through. Sellers have been notified and paid directly to their wallets.
+    </p>
+
+    <div class="bg-white rounded-2xl p-6 text-left mb-6" style="border: 1px solid var(--gray);">
+      <div class="flex justify-between items-baseline mb-4 pb-4 border-b" style="border-color: var(--gray);">
+        <span id="confirmation-order-number" class="text-xs font-mono" style="color: var(--navy-soft);"></span>
+        <span id="confirmation-status" class="text-xs font-medium px-2 py-0.5 rounded-full" style="background: #E9F6EE; color: var(--green);"></span>
+      </div>
+
+      <div id="confirmation-items" class="space-y-3 text-sm mb-4"></div>
+
+      <div class="border-t pt-4 space-y-2 text-sm" style="border-color: var(--gray);">
+        <div class="flex justify-between">
+          <span style="color: var(--navy-soft);">Platform commission (2%)</span>
+          <span id="confirmation-commission" class="font-mono" style="color: var(--navy-soft);"></span>
+        </div>
+        <div class="flex justify-between items-baseline">
+          <span class="font-medium" style="color: var(--navy);">Total paid</span>
+          <span id="confirmation-total" class="font-mono text-lg font-medium" style="color: var(--navy);"></span>
+        </div>
+        <div class="flex justify-between">
+          <span style="color: var(--navy-soft);">Remaining wallet balance</span>
+          <span id="confirmation-wallet-balance" class="font-mono" style="color: var(--navy-soft);">—</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex gap-3">
+      <a href="wallet.html" class="focus-ring flex-1 py-3 rounded-lg font-medium text-sm border text-center" style="border-color: var(--navy); color: var(--navy);">
+        View wallet
+      </a>
+      <a href="landing-page.html" class="focus-ring flex-1 py-3 rounded-lg text-white font-medium text-sm text-center" style="background: var(--navy);">
+        Continue shopping
+      </a>
+    </div>
+  </div>
+
+</main>
+
+<script src="js/api.js"></script>
+<script>
+function escapeHtml(value) {
+  return String(value ?? '').replace(/[&<>"']/g, (character) => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  }[character]));
+}
+
+async function initOrderConfirmation() {
+  const orderId = new URLSearchParams(window.location.search).get('order_id');
+  if (!orderId) {
+    window.location.href = 'marketplace.html';
+    return;
+  }
+
+  try {
+    const order = await api(`/api/orders/${encodeURIComponent(orderId)}`);
+    document.getElementById('confirmation-order-number').textContent = `ORDER #${order.id}`;
+    document.getElementById('confirmation-status').textContent = order.status || 'Paid';
+    document.getElementById('confirmation-items').innerHTML = (order.items || []).map((item) => `
+      <div class="flex justify-between">
+        <span style="color: var(--ink);">${escapeHtml(item.product_title || item.product?.title || 'Product')}${item.quantity > 1 ? ` × ${item.quantity}` : ''}</span>
+        <span class="font-mono" style="color: var(--navy);">${formatMoney(Number(item.price || 0) * Number(item.quantity || 1))}</span>
+      </div>`).join('');
+    document.getElementById('confirmation-commission').textContent = formatMoney(order.commission);
+    document.getElementById('confirmation-total').textContent = formatMoney(order.total);
+
+    try {
+      const wallet = await api('/api/wallet');
+      document.getElementById('confirmation-wallet-balance').textContent = formatMoney(wallet?.balance || 0);
+    } catch {
+      // Keep the fallback when the optional balance lookup fails.
+    }
+  } catch {
+    window.location.href = 'marketplace.html';
+  }
+}
+
+initOrderConfirmation();
+</script>
+
+</body>
+</html>

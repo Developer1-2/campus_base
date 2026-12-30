@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Campusly — Used textbooks, Intro to Economics</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/dist/tabler-icons.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  :root { --blue: #8ECAE6; --blue-deep: #4FA9D6; --navy: #023047; --navy-soft: #0B4A66; --gray: #E0E0E0; --ink: #0B2635; }
+  * { font-family: 'Inter', sans-serif; }
+  .font-display { font-family: 'Fraunces', serif; }
+  .font-mono { font-family: 'IBM Plex Mono', monospace; }
+  body { background: #FAFCFD; color: var(--ink); }
+  a, button { transition: all 0.15s ease; }
+  .focus-ring:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
+  .qty-btn { width: 28px; height: 28px; border: 1px solid var(--gray); border-radius: 6px; display: flex; align-items: center; justify-content: center; color: var(--navy); }
+  .thumb { width: 56px; height: 56px; border-radius: 8px; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+</style>
+</head>
+<body class="antialiased">
+
+<header class="sticky top-0 z-30 bg-white/90 backdrop-blur border-b" style="border-color: var(--gray);">
+  <div class="max-w-6xl mx-auto px-6 py-3 flex items-center justify-between gap-6">
+    <a href="landing-page.html" class="focus-ring flex items-center gap-2 shrink-0">
+      <div class="w-8 h-8 rounded-lg flex items-center justify-center font-display font-semibold text-white text-sm" style="background: var(--navy);">C</div>
+      <span class="font-display text-lg font-medium hidden sm:block" style="color: var(--navy);">Campusly</span>
+    </a>
+    <div class="flex items-center gap-3 shrink-0">
+      <a href="cart.html" class="focus-ring relative w-9 h-9 rounded-lg flex items-center justify-center border" style="border-color: var(--gray); color: var(--navy);" aria-label="View cart">
+        <i class="bi bi-cart4"></i>
+        <span class="cart-badge">2</span>
+      </a>
+      <button class="focus-ring flex items-center gap-2 pl-1 pr-3 py-1 rounded-full" style="border: 1px solid var(--gray);" aria-label="Account menu">
+        <span class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-medium text-white" style="background: var(--navy);"><i class="bi bi-person-fill-check"></i></span>
+        <span class="text-sm font-medium hidden sm:block" style="color: var(--navy);">Menu</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="max-w-6xl mx-auto px-6 py-8">
+  <div class="flex items-center gap-2 text-sm mb-6" style="color: var(--navy-soft);">
+    <a href="landing-page.html#marketplace" class="focus-ring" style="color: var(--blue-deep);">Marketplace</a>
+    <span>/</span>
+    <span>Textbooks</span>
+    <span>/</span>
+    <span style="color: var(--navy);" class="font-medium">Intro to Economics</span>
+  </div>
+
+  <div class="grid lg:grid-cols-2 gap-10">
+
+    <div>
+      <div id="product-image-container" class="rounded-2xl h-96 flex items-center justify-center mb-3" style="background: #E6F1FB;">
+        <i class="ti ti-box text-6xl" style="color: var(--navy);" aria-hidden="true"></i>
+      </div>
+      <div class="flex gap-3">
+        <div class="thumb" style="background: #E6F1FB; border: 2px solid var(--navy);"><i class="ti ti-box text-xl" style="color: var(--navy);" aria-hidden="true"></i></div>
+        <div class="thumb" style="background: #E6F1FB;"><i class="ti ti-box text-xl" style="color: var(--navy-soft);" aria-hidden="true"></i></div>
+        <div class="thumb" style="background: #E6F1FB;"><i class="ti ti-box text-xl" style="color: var(--navy-soft);" aria-hidden="true"></i></div>
+      </div>
+    </div>
+
+    <div>
+      <h1 class="font-display text-2xl md:text-3xl font-medium mb-2" style="color: var(--navy);">Used textbooks — Intro to Economics</h1>
+      <p id="product-category-desc" class="text-sm mb-4" style="color: var(--navy-soft);">Category · Description</p>
+
+      <div class="flex items-center gap-3 mb-6">
+        <span class="w-9 h-9 rounded-full flex items-center justify-center text-xs font-medium text-white" style="background: var(--navy);">AN</span>
+        <div>
+          <p class="text-sm font-medium" style="color: var(--ink);">Aisha N.</p>
+          <p class="text-xs flex items-center gap-1" style="color: var(--blue-deep);"><i class="ti ti-shield-check" aria-hidden="true"></i> Verified seller</p>
+        </div>
+      </div>
+
+      <p class="font-mono text-3xl font-medium mb-6" style="color: var(--navy);">15,000 UGX</p>
+
+      <div class="flex items-center gap-4 mb-6">
+        <span class="text-sm font-medium" style="color: var(--navy-soft);">Quantity</span>
+        <div class="flex items-center gap-2">
+          <button class="qty-btn focus-ring" aria-label="Decrease quantity">−</button>
+          <span class="text-sm w-4 text-center">1</span>
+          <button class="qty-btn focus-ring" aria-label="Increase quantity">+</button>
+        </div>
+        <span class="text-xs" style="color: var(--navy-soft);">3 available</span>
+      </div>
+
+      <div class="flex gap-3 mb-8">
+        <button class="focus-ring flex-1 py-3 rounded-lg font-medium text-sm border flex items-center justify-center gap-2" style="border-color: var(--navy); color: var(--navy);">
+          <i class="ti ti-shopping-cart" aria-hidden="true"></i> Add to cart
+        </button>
+        <button class="focus-ring flex-1 py-3 rounded-lg text-white font-medium text-sm" style="background: var(--navy);">
+          Buy now
+        </button>
+      </div>
+
+      <div class="rounded-xl p-4 mb-6 flex items-start gap-3" style="background: #F0F7FB;">
+        <i class="ti ti-wallet text-lg mt-0.5" style="color: var(--navy);" aria-hidden="true"></i>
+        <p class="text-xs leading-relaxed" style="color: var(--navy-soft);">
+          Payment goes through your Campusly wallet. A 2% platform commission (300 UGX) is deducted from the seller, not added to your price.
+        </p>
+      </div>
+
+      <div>
+        <p class="text-sm font-medium mb-2" style="color: var(--navy);">Description</p>
+        <p id="product-description" class="text-sm leading-relaxed" style="color: var(--navy-soft);">
+          Loading product details...
+        </p>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<script src="js/api.js"></script>
+<script src="js/ui-feedback.js"></script>
+<script>
+async function initProductDetail() {
+  renderCartBadge();
+  const params = new URLSearchParams(window.location.search);
+  const id = params.get('id');
+  let product = { id: id, title: document.querySelector('h1')?.textContent?.trim(), price: 15000 };
+  try {
+    if (id) {
+      const data = await api(`/api/products/${id}`);
+      product = data || product;
+      // update DOM where available
+      const titleEl = document.querySelector('h1');
+      if (titleEl && product.title) titleEl.textContent = product.title;
+      const priceEl = document.querySelector('.font-mono.text-3xl');
+      if (priceEl && product.price !== undefined) priceEl.textContent = formatMoney(product.price);
+      const sellerEl = document.querySelectorAll('div > p.text-sm')[1];
+      if (sellerEl && (product.seller_name || product.seller)) sellerEl.textContent = product.seller_name || product.seller;
+      
+      // Update category and description
+      const categoryDescEl = document.getElementById('product-category-desc');
+      if (categoryDescEl) {
+        const category = product.category || 'Category';
+        const desc = product.description || 'No description';
+        categoryDescEl.textContent = `${category} · ${desc}`;
+      }
+      
+      // Update description content
+      const descContentEl = document.getElementById('product-description');
+      if (descContentEl && product.description) {
+        descContentEl.textContent = product.description;
+      }
+      
+      // Update image
+      const imageContainer = document.getElementById('product-image-container');
+      if (imageContainer && product.image_url) {
+        imageContainer.innerHTML = `<img src="${API_BASE}${product.image_url}" alt="${product.title || ''}" style="max-height:100%; max-width:100%; object-fit:cover; display:block; border-radius: 1rem;"/>`;
+      }
+    }
+  } catch (e) {
+    console.warn('Could not fetch product data', e);
+  }
+
+  let qty = 1;
+  const qtyDisplay = document.querySelector('.flex .text-sm.w-4');
+  const dec = Array.from(document.querySelectorAll('.qty-btn')).find(b => b.getAttribute('aria-label')?.toLowerCase().includes('decrease'));
+  const inc = Array.from(document.querySelectorAll('.qty-btn')).find(b => b.getAttribute('aria-label')?.toLowerCase().includes('increase'));
+  function updateQty(n) {
+    qty = Math.max(1, n);
+    if (qtyDisplay) qtyDisplay.textContent = String(qty);
+  }
+  dec?.addEventListener('click', () => updateQty(qty - 1));
+  inc?.addEventListener('click', () => updateQty(qty + 1));
+
+  document.querySelectorAll('button').forEach(btn => {
+    if (/add to cart/i.test(btn.textContent || '')) {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        addToCart({ id: product.id, title: product.title || 'Product', price: product.price || 0, quantity: qty, seller_name: product.seller_name || product.seller });
+        showToast('Added to cart');
+      });
+    }
+    if (/buy now/i.test(btn.textContent || '')) {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        addToCart({ id: product.id, title: product.title || 'Product', price: product.price || 0, quantity: qty, seller_name: product.seller_name || product.seller });
+        window.location.href = 'checkout.html';
+      });
+    }
+  });
+}
+
+initProductDetail();
+</script>
+
+</body>
+</html>

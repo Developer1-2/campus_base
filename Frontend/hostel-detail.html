@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Campusly — Sunrise Hostel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/dist/tabler-icons.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  :root { --blue: #8ECAE6; --blue-deep: #4FA9D6; --navy: #023047; --navy-soft: #0B4A66; --gray: #E0E0E0; --ink: #0B2635; }
+  * { font-family: 'Inter', sans-serif; }
+  .font-display { font-family: 'Fraunces', serif; }
+  .font-mono { font-family: 'IBM Plex Mono', monospace; }
+  body { background: #FAFCFD; color: var(--ink); }
+  a, button { transition: all 0.15s ease; }
+  .focus-ring:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
+  .amenity { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--navy-soft); }
+</style>
+</head>
+<body class="antialiased">
+
+<header class="sticky top-0 z-30 bg-white/90 backdrop-blur border-b" style="border-color: var(--gray);">
+  <div class="max-w-6xl mx-auto px-6 py-3 flex items-center justify-between gap-6">
+    <a href="landing-page.html" class="focus-ring flex items-center gap-2 shrink-0">
+      <img
+          src="campus-base-logo.jpeg"
+          alt="Campus Base — Student Hub & Marketplace"
+          class="h-11 sm:h-14 md:h-19 w-auto object-contain"
+        />
+      <span class="font-display text-lg font-medium hidden sm:block" style="color: var(--navy);">Campuse Base</span>
+    </a>
+    <a href="cart.html" class="focus-ring relative w-9 h-9 rounded-lg flex items-center justify-center border" style="border-color: var(--gray); color: var(--navy);" aria-label="View cart">
+      <i class="bi bi-cart4"></i>
+      <span class="cart-badge">2</span>
+    </a>
+    <button class="focus-ring flex items-center gap-2 pl-1 pr-3 py-1 rounded-full" style="border: 1px solid var(--gray);" aria-label="Account menu">
+      <span class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-medium text-white" style="background: var(--navy);"><i class="bi bi-person-fill-check"></i></span>
+      <span class="text-sm font-medium hidden sm:block" style="color: var(--navy);">Menu</span>
+    </button>
+  </div>
+</header>
+
+<main class="max-w-6xl mx-auto px-6 py-8">
+  <div class="flex items-center gap-2 text-sm mb-6" style="color: var(--navy-soft);">
+    <a href="landing-page.html#hostels" class="focus-ring" style="color: var(--blue-deep);">Hostels</a>
+    <span>/</span>
+    <span id="hostel-breadcrumb-name" style="color: var(--navy);" class="font-medium"></span>
+  </div>
+
+  <div class="grid lg:grid-cols-[1fr_360px] gap-10 items-start">
+
+    <div>
+      <div id="hostel-image" class="rounded-2xl h-96 flex items-center justify-center mb-6" style="background: #E6F1FB;">
+        <i class="ti ti-building text-6xl" style="color: var(--navy);" aria-hidden="true"></i>
+      </div>
+
+      <div class="flex items-start justify-between mb-4 flex-wrap gap-2">
+        <div>
+          <h1 id="hostel-name" class="font-display text-2xl md:text-3xl font-medium mb-1" style="color: var(--navy);"></h1>
+          <p id="hostel-location" class="text-sm flex items-center gap-1" style="color: var(--navy-soft);"><i class="ti ti-map-pin text-sm" aria-hidden="true"></i></p>
+        </div>
+        <span id="hostel-surveyed-badge" class="hidden text-xs font-medium px-3 py-1.5 rounded-full items-center gap-1" style="background: #E9F6EE; color: #2A9D5C;">
+          <i class="ti ti-shield-check" aria-hidden="true"></i> Personally surveyed by Campusly
+        </span>
+      </div>
+
+      <div id="hostel-amenities" class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-8"></div>
+
+      <div class="mb-8">
+        <p class="text-sm font-medium mb-2" style="color: var(--navy);">About this hostel</p>
+        <p id="hostel-description" class="text-sm leading-relaxed" style="color: var(--navy-soft);"></p>
+      </div>
+
+      <div class="rounded-xl p-4 flex items-start gap-3" style="background: #FDF3E7;">
+        <i class="ti ti-info-circle text-lg mt-0.5" style="color: #8A5A00;" aria-hidden="true"></i>
+        <p class="text-xs leading-relaxed" style="color: #8A5A00;">
+          The reservation fee below secures your room and is paid through your Campusly wallet. Full rent is settled directly with the hostel once you move in.
+        </p>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-2xl p-6 sticky top-20" style="border: 1px solid var(--gray);">
+      <p class="text-xs uppercase tracking-widest font-mono mb-1" style="color: var(--navy-soft);">Rent per semester</p>
+      <p id="hostel-rent" class="font-display text-2xl font-medium mb-5" style="color: var(--navy);"></p>
+
+      <div class="border-t pt-4 mb-5" style="border-color: var(--gray);">
+        <div class="flex justify-between text-sm mb-2">
+          <span style="color: var(--navy-soft);">Reservation fee</span>
+          <span class="font-mono" style="color: var(--ink);">40,000 UGX</span>
+        </div>
+        <p class="text-xs" style="color: var(--navy-soft);">Paid now, via wallet, to hold your room.</p>
+      </div>
+
+      <button id="reserve-button" class="focus-ring w-full py-3 rounded-lg text-white font-medium text-sm mb-3" style="background: var(--navy);">
+        Reserve this room
+      </button>
+      <p class="text-xs text-center" style="color: var(--navy-soft);">Rent paid directly to the hostel after move-in.</p>
+    </div>
+
+  </div>
+</main>
+
+<script src="js/api.js"></script>
+<script src="js/ui-feedback.js"></script>
+<script>
+function escapeHtml(value) {
+  return String(value ?? '').replace(/[&<>"']/g, (character) => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  }[character]));
+}
+
+function renderHostelDetails(hostel) {
+  const location = hostel.location || 'Location not provided';
+  const distance = hostel.distance_km == null ? '' : `${hostel.distance_km} km from campus`;
+  const imageUrls = Array.isArray(hostel.image_urls) ? hostel.image_urls.filter(Boolean) : [];
+  const videoUrl = hostel.video_url || null;
+  const isFullyBooked = Number(hostel.available_rooms ?? 0) <= 0;
+
+  document.getElementById('hostel-breadcrumb-name').textContent = hostel.name;
+  document.getElementById('hostel-name').textContent = hostel.name;
+  document.getElementById('hostel-location').innerHTML = `<i class="ti ti-map-pin text-sm" aria-hidden="true"></i> ${escapeHtml(location)}${distance ? ` · ${escapeHtml(distance)}` : ''}`;
+  document.getElementById('hostel-description').textContent = hostel.description || 'No description provided.';
+  document.getElementById('hostel-rent').textContent = formatMoney(hostel.rent_per_semester);
+  document.getElementById('hostel-surveyed-badge').classList.toggle('hidden', !hostel.surveyed);
+  document.getElementById('hostel-surveyed-badge').classList.toggle('flex', Boolean(hostel.surveyed));
+
+  const amenityIcons = ['ti-bed', 'ti-wifi', 'ti-bolt', 'ti-lock', 'ti-droplet', 'ti-toilet-paper', 'ti-parking', 'ti-tools-kitchen-2'];
+  document.getElementById('hostel-amenities').innerHTML = (hostel.amenities || []).map((amenity, index) =>
+    `<div class="amenity"><i class="ti ${amenityIcons[index % amenityIcons.length]}" aria-hidden="true"></i> ${escapeHtml(amenity)}</div>`
+  ).join('');
+
+  const reserveBtn = document.getElementById('reserve-button');
+  if (reserveBtn) {
+    reserveBtn.disabled = isFullyBooked;
+    reserveBtn.classList.toggle('opacity-60', isFullyBooked);
+    reserveBtn.classList.toggle('cursor-not-allowed', isFullyBooked);
+    reserveBtn.textContent = isFullyBooked ? 'Fully booked' : 'Reserve this room';
+  }
+
+  const hostelImageContainer = document.getElementById('hostel-image');
+  const existingVideoWrapper = document.getElementById('hostel-video-wrapper');
+  if (existingVideoWrapper) existingVideoWrapper.remove();
+
+  if (imageUrls.length) {
+    const largeImageUrl = imageUrls[0];
+    hostelImageContainer.classList.remove('flex', 'items-center', 'justify-center');
+    hostelImageContainer.classList.add('h-auto');
+    hostelImageContainer.innerHTML = `
+      <div class="w-full flex flex-col gap-3">
+        <div class="overflow-hidden rounded-2xl border" style="border-color: var(--gray); background: #E6F1FB;">
+          <img id="hostel-main-image" src="${API_BASE}${largeImageUrl}" alt="${escapeHtml(hostel.name)}" class="h-96 w-full object-cover block"/>
+        </div>
+        <div class="flex gap-2 overflow-x-auto pb-1">
+          ${imageUrls.map((url, index) => `
+            <button type="button" data-hostel-image-index="${index}" class="focus-ring rounded-xl overflow-hidden border ${index === 0 ? 'border-[var(--navy)]' : 'border-gray-200'}" style="${index === 0 ? 'border-width: 2px;' : 'border-width: 1px;'}">
+              <img src="${API_BASE}${url}" alt="${escapeHtml(hostel.name)}" class="h-16 w-20 object-cover block"/>
+            </button>
+          `).join('')}
+        </div>
+      </div>
+    `;
+
+    hostelImageContainer.querySelectorAll('[data-hostel-image-index]').forEach((button) => {
+      button.addEventListener('click', () => {
+        const index = Number(button.dataset.hostelImageIndex);
+        const mainImage = document.getElementById('hostel-main-image');
+        if (mainImage) mainImage.src = `${API_BASE}${imageUrls[index]}`;
+        hostelImageContainer.querySelectorAll('[data-hostel-image-index]').forEach((thumbButton) => {
+          const isActive = Number(thumbButton.dataset.hostelImageIndex) === index;
+          thumbButton.classList.toggle('border-[var(--navy)]', isActive);
+          thumbButton.classList.toggle('border-gray-200', !isActive);
+          thumbButton.style.borderWidth = isActive ? '2px' : '1px';
+        });
+      });
+    });
+  } else {
+    hostelImageContainer.classList.remove('h-auto');
+    hostelImageContainer.classList.add('flex', 'items-center', 'justify-center');
+    hostelImageContainer.innerHTML = '<i class="ti ti-building text-6xl" style="color: var(--navy);" aria-hidden="true"></i>';
+  }
+
+  if (videoUrl) {
+    const videoWrapper = document.createElement('div');
+    videoWrapper.id = 'hostel-video-wrapper';
+    videoWrapper.className = 'mt-4';
+    videoWrapper.innerHTML = `
+      <p class="text-sm font-medium mb-2" style="color: var(--navy);">Video</p>
+      <video src="${API_BASE}${videoUrl}" controls class="w-full rounded-2xl border" style="border-color: var(--gray); background: #0B2635;"></video>
+    `;
+    hostelImageContainer.insertAdjacentElement('afterend', videoWrapper);
+  }
+
+  if (isFullyBooked && !document.getElementById('hostel-booked-badge')) {
+    const badge = document.createElement('div');
+    badge.id = 'hostel-booked-badge';
+    badge.className = 'inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[10px] font-medium mb-4';
+    badge.style.background = '#FDECEC';
+    badge.style.color = '#B42318';
+    badge.innerHTML = '<i class="ti ti-circle-x text-[10px]" aria-hidden="true"></i> Fully booked';
+    const titleContainer = document.getElementById('hostel-name')?.closest('div');
+    if (titleContainer) titleContainer.insertAdjacentElement('afterend', badge);
+  }
+}
+
+async function initHostelDetail() {
+  enforcePhoneCompletionIfNeeded();
+  renderCartBadge();
+  const params = new URLSearchParams(window.location.search);
+  const id = params.get('id');
+  if (!id) {
+    window.location.href = 'hostels.html';
+    return;
+  }
+  try {
+    const hostel = await api(`/api/hostels/${encodeURIComponent(id)}`);
+    renderHostelDetails(hostel);
+  } catch {
+    window.location.href = 'hostels.html';
+    return;
+  }
+  // Reserve button
+  const reserveBtn = document.getElementById('reserve-button');
+  if (!reserveBtn) return;
+
+  let walletBalance = 0;
+
+  async function refreshBalanceAndState() {
+    try {
+      const wallet = await api('/api/wallet');
+      walletBalance = wallet?.balance || wallet?.amount || wallet?.available || 0;
+      // reservation fee is 40000 per backend
+      if (walletBalance < 40000) {
+        showInlineBanner(reserveBtn.parentElement, `Your wallet is short by ${formatMoney(40000 - walletBalance)}. <a href="wallet.html" class="underline">Top up before reserving</a>.`, 'error');
+        reserveBtn.disabled = true;
+      } else {
+        clearInlineBanner(reserveBtn.parentElement);
+        reserveBtn.disabled = false;
+      }
+    } catch (e) {
+      // ignore best-effort
+      console.warn('Could not fetch wallet', e);
+    }
+  }
+
+  async function refreshBalanceForLoggedInUser() {
+    try {
+      await refreshBalanceAndState();
+    } catch (e) {
+      // Not logged in or error fetching balance
+    }
+  }
+
+  // initial balance check only for logged-in users
+  refreshBalanceForLoggedInUser();
+
+  reserveBtn.addEventListener('click', async () => {
+    try {
+      await requireAuth();
+    } catch {
+      return; // requireAuth will redirect
+    }
+
+    setButtonLoading(reserveBtn, true, 'Reserving...');
+    try {
+      const hostelId = id || '';
+      const res = await api(`/api/hostels/${encodeURIComponent(hostelId)}/reserve`, { method: 'POST' });
+      const phone = res?.contact_phone || 'the hostel contact';
+      showToast(res?.message ? `Reserved! Contact ${phone} to arrange move-in and pay rent.` : 'Reservation confirmed');
+      if (res && typeof res.remaining_balance !== 'undefined') {
+        console.debug('remaining balance', res.remaining_balance);
+      }
+    } catch (err) {
+      const message = err.message || 'Reservation failed';
+      if (err.status === 400 && /insufficient/i.test(message)) {
+        showInlineBanner(reserveBtn.parentElement, `You need ${formatMoney(Math.max(0, 40000 - walletBalance))} more UGX. <a href="wallet.html" class="underline">Go to wallet</a>.`, 'error');
+      } else {
+        showToast(message, 'error');
+      }
+      console.error('reserve failed', err);
+    } finally {
+      setButtonLoading(reserveBtn, false);
+      refreshBalanceAndState();
+    }
+  });
+}
+
+initHostelDetail();
+</script>
+
+</body>
+</html>

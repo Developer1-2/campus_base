@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Campus Base — Buy, sell, and book on campus</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/dist/tabler-icons.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+<style>
+  :root {
+    --blue: #8ECAE6;
+    --blue-deep: #4FA9D6;
+    --navy: #023047;
+    --navy-soft: #0B4A66;
+    --gray: #E5E7EB;
+    --ink: #0B2635;
+    --lime: #84CC16;
+    --surface: #F8FAFB;
+  }
+
+  * { font-family: 'Inter', sans-serif; }
+  .font-display { font-family: 'Fraunces', serif; }
+  .font-mono { font-family: 'IBM Plex Mono', monospace; }
+  body { background: #FFFFFF; color: var(--ink); }
+
+  .ticket {
+    background: #FFFFFF;
+    border: 1px solid var(--gray);
+    border-radius: 16px;
+    position: relative;
+    box-shadow: 0 1px 0 rgba(2,48,71,0.04);
+  }
+  .ticket::before, .ticket::after {
+    content: "";
+    position: absolute;
+    width: 24px;
+    height: 24px;
+    background: #FFFFFF;
+    border: 1px solid var(--gray);
+    border-radius: 50%;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+  .ticket::before { left: -13px; }
+  .ticket::after { right: -13px; }
+  .ticket-divider { border-top: 1.5px dashed var(--gray); }
+
+  .stamp { border: 1.5px solid var(--navy); color: var(--navy); transform: rotate(-6deg); }
+  .step-num { font-family: 'IBM Plex Mono', monospace; color: var(--blue-deep); letter-spacing: 0.02em; }
+  a, button { transition: all 0.18s ease; }
+
+  .focus-ring:focus-visible {
+    outline: 2px solid var(--navy);
+    outline-offset: 2px;
+  }
+
+  .banner-track { display: flex; width: 400%; }
+  .banner-slide { width: 25%; flex-shrink: 0; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .fade-up { animation: fadeUp 0.55s ease both; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .banner-track { animation: slide 16s infinite; }
+    @keyframes slide {
+      0%, 20% { transform: translateX(0%); }
+      25%, 45% { transform: translateX(-25%); }
+      50%, 70% { transform: translateX(-50%); }
+      75%, 95% { transform: translateX(-75%); }
+      100% { transform: translateX(0%); }
+    }
+    .float-icon { animation: floaty 3.5s ease-in-out infinite; }
+    @keyframes floaty {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+  }
+
+  .cart-badge {
+    background: var(--navy);
+    color: white;
+    font-size: 10px;
+    min-width: 16px;
+    height: 16px;
+    border-radius: 999px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    top: -4px;
+    right: -6px;
+    font-weight: 600;
+  }
+
+  /* Search */
+  .search-wrap {
+    border: 1px solid var(--gray);
+    background: #fff;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  .search-wrap:focus-within {
+    border-color: var(--blue-deep);
+    box-shadow: 0 0 0 3px rgba(79, 169, 214, 0.18);
+  }
+
+  /* Category chips */
+  .cat-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.5rem 0.85rem;
+    border-radius: 999px;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--navy);
+    background: #fff;
+    border: 1px solid var(--gray);
+    white-space: nowrap;
+    transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .cat-btn:hover {
+    background: #F0F7FB;
+    border-color: var(--blue-deep);
+    color: var(--navy-soft);
+  }
+  @media (min-width: 768px) {
+    .cat-btn {
+      width: 100%;
+      border-radius: 0.625rem;
+      justify-content: flex-start;
+      padding: 0.65rem 0.85rem;
+    }
+  }
+
+  /* Deals bar */
+  #dealsBar {
+    max-height: 7rem;
+    overflow: hidden;
+    transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease;
+  }
+  #dealsBar.collapsed {
+    max-height: 0;
+    opacity: 0;
+  }
+
+  /* Swiper */
+  .swiper-button-prev,
+  .swiper-button-next {
+    color: white !important;
+    background: rgba(2, 48, 71, 0.5);
+    width: 38px !important;
+    height: 38px !important;
+    border-radius: 999px;
+    backdrop-filter: blur(6px);
+  }
+  .swiper-button-prev:after,
+  .swiper-button-next:after {
+    font-size: 13px !important;
+    font-weight: 700;
+  }
+  .swiper-pagination-bullet {
+    background: white !important;
+    opacity: 0.45;
+    width: 7px;
+    height: 7px;
+  }
+  .swiper-pagination-bullet-active {
+    opacity: 1 !important;
+    background: white !important;
+  }
+
+  /* Feature cards hover */
+  .feature-card {
+    transition: transform 0.22s ease, box-shadow 0.22s ease;
+  }
+  .feature-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 28px -8px rgba(2, 48, 71, 0.12);
+  }
+
+  /* Trust pills */
+  .trust-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.4rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    background: #F0F7FB;
+    color: var(--navy-soft);
+    border: 1px solid rgba(79, 169, 214, 0.2);
+  }
+
+  /* Soft section background */
+  .section-soft {
+    background: linear-gradient(180deg, #FAFCFD 0%, #F4F8FA 100%);
+  }
+
+  /* Loading / empty states */
+  .state-message {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 2.5rem 1rem;
+    font-size: 0.875rem;
+    color: var(--navy-soft);
+  }
+</style>
+</head>
+<body class="antialiased">
+
+<!-- ===================== HEADER ===================== -->
+<header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-gray-200/80">
+  <!-- Promo bar -->
+  <div id="dealsBar">
+    <div class="banner-track">
+      <div class="banner-slide flex items-center gap-4 sm:gap-5 px-5 sm:px-10 py-4 sm:py-5" style="background: var(--navy);">
+        <i class="ti ti-building-store text-2xl sm:text-3xl float-icon" style="color: var(--blue);" aria-hidden="true"></i>
+        <div>
+          <p class="font-display text-base sm:text-lg text-white leading-tight">Book your rooms</p>
+          <p class="text-xs sm:text-sm mt-0.5" style="color: var(--blue);">Secure your living space with just a click.</p>
+        </div>
+      </div>
+      <div class="banner-slide flex items-center gap-4 sm:gap-5 px-5 sm:px-10 py-4 sm:py-5" style="background: var(--blue-deep);">
+        <i class="ti ti-recycle text-2xl sm:text-3xl float-icon text-white" aria-hidden="true"></i>
+        <div>
+          <p class="font-display text-base sm:text-lg text-white leading-tight">Sell what you don't need</p>
+          <p class="text-xs sm:text-sm text-white/90 mt-0.5">Turn old textbooks and gadgets into cash in minutes.</p>
+        </div>
+      </div>
+      <div class="banner-slide flex items-center gap-4 sm:gap-5 px-5 sm:px-10 py-4 sm:py-5" style="background: var(--surface);">
+        <i class="ti ti-shield-check text-2xl sm:text-3xl float-icon" style="color: var(--navy);" aria-hidden="true"></i>
+        <div>
+          <p class="font-display text-base sm:text-lg text-navy leading-tight">Verified and safe</p>
+          <p class="text-xs sm:text-sm text-navy-900/90 mt-0.5">Every seller checked, every hostel personally surveyed.</p>
+        </div>
+      </div>
+      <div class="banner-slide flex items-center gap-4 sm:gap-5 px-5 sm:px-10 py-4 sm:py-5" style="background: var(--blue-deep);">
+        <i class="ti ti-wallet text-2xl sm:text-3xl float-icon text-white" aria-hidden="true"></i>
+        <div>
+          <p class="font-display text-base sm:text-lg text-white leading-tight">Just 2% commission</p>
+          <p class="text-xs sm:text-sm text-white/90 mt-0.5">No hidden fees on marketplace sales, ever.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main nav -->
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3">
+    <div class="flex items-center gap-3">
+      <!-- Logo -->
+      <a href="/" class="flex items-center shrink-0 focus-ring rounded-lg">
+        <img
+          src="campus-base-logo.jpeg"
+          alt="Campus Base — Student Hub & Marketplace"
+          class="h-11 sm:h-14 md:h-19 w-auto object-contain"
+        /><span class="font-display text-lg font-medium hidden sm:block" style="color: var(--navy);">Campus Base</span>
+      </a>
+
+      <!-- Desktop search -->
+      <div class="hidden md:flex flex-1 max-w-md mx-auto">
+        <div class="search-wrap flex items-center gap-2 rounded-xl w-full px-3 py-1.5">
+          <i class="ti ti-search text-base" style="color: var(--navy-soft);" aria-hidden="true"></i>
+          <input type="text" placeholder="Search textbooks, gadgets, hostels..." class="flex-1 text-sm outline-none bg-transparent py-1.5" style="color: var(--ink);" aria-label="Search" />
+          <button class="focus-ring text-sm font-medium px-3 py-1.5 rounded-lg text-white shrink-0 hover:opacity-90" style="background: var(--navy);">
+            <i class="bi bi-search"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div class="flex items-center gap-2 sm:gap-2.5 ml-auto shrink-0">
+        
+         <a href="seller-registration.html" class="focus-ring relative w-9 h-9 rounded-lg flex items-center justify-center border border-gray-200 hover:bg-gray-50 hover:border-gray-300" style="color: var(--navy);" aria-label="View cart">
+        <i class="ti ti-tag text-lg" aria-hidden="true">Sell</i>
+        </a>
+
+        <a href="cart.html" class="focus-ring relative w-9 h-9 rounded-lg flex items-center justify-center border border-gray-200 hover:bg-gray-50 hover:border-gray-300" style="color: var(--navy);" aria-label="View cart">
+          <i class="bi bi-cart4 text-lg"></i>
+          <span class="cart-badge">2</span>
+        </a>
+
+        <div id="guest-auth-actions" class="flex items-center gap-1.5 sm:gap-2">
+          <a href="auth.html?tab=login">
+            <button class="focus-ring text-sm font-medium px-2.5 sm:px-3 py-2 rounded-lg hover:bg-gray-50" style="color: var(--navy);">Log in</button>
+          </a>
+          <a href="auth.html?tab=register">
+            <button class="focus-ring text-sm font-medium px-3 sm:px-3.5 py-2 rounded-lg text-white hover:opacity-90 shadow-sm" style="background: var(--navy);">Register</button>
+          </a>
+        </div>
+
+        <button id="landing-account-menu" class="hidden focus-ring flex items-center gap-2 pl-1 pr-2.5 py-1 rounded-full border border-gray-200 hover:bg-gray-50" aria-label="Account menu">
+          <span class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-medium text-white" style="background: var(--navy);"><i class="bi bi-person-check"></i></span>
+          <span id="landing-account-name" class="text-sm font-medium hidden sm:block" style="color: var(--navy);">Menu</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile search -->
+    <div class="md:hidden mt-3">
+      <div class="search-wrap flex items-center gap-2 rounded-xl w-full px-3 py-1.5">
+        <i class="ti ti-search text-base" style="color: var(--navy-soft);" aria-hidden="true"></i>
+        <input type="text" placeholder="Search textbooks, gadgets, hostels..." class="flex-1 text-sm outline-none bg-transparent py-1.5" style="color: var(--ink);" aria-label="Search" />
+        <button class="focus-ring text-sm font-medium px-3 py-1.5 rounded-lg text-white shrink-0" style="background: var(--navy);">
+          <i class="bi bi-search"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ===================== HERO ===================== -->
+<section class="max-w-6xl mx-auto px-4 sm:px-6 pt-5 sm:pt-7 pb-4">
+  <div class="flex flex-col md:flex-row gap-4 md:gap-5">
+    <!-- Categories sidebar -->
+    <div class="w-full md:w-52 lg:w-56 shrink-0 bg-white rounded-2xl border border-gray-200/90 shadow-sm p-3.5 sm:p-4 flex flex-col">
+      <h2 class="font-display font-medium text-sm sm:text-base mb-3 px-0.5" style="color: var(--navy);">Categories</h2>
+      <div class="flex md:flex-col gap-2 overflow-x-auto md:overflow-visible pb-1 md:pb-0 scrollbar-hide -mx-0.5 px-0.5">
+        <button class="cat-btn"><span>📚</span> Books</button>
+        <button class="cat-btn"><span>🏠</span> Hostels</button>
+        <button class="cat-btn"><span>💻</span> Electronics</button>
+        <button class="cat-btn"><span>🎓</span> Courses</button>
+      </div>
+    </div>
+
+    <!-- Banner -->
+    <div class="flex-1 relative overflow-hidden rounded-2xl shadow-md border border-gray-100 min-h-[220px] sm:min-h-[260px] md:min-h-[320px] lg:min-h-[340px]">
+      <div class="swiper mySwiper w-full h-full absolute inset-0">
+        <div class="swiper-wrapper">
+          <div class="swiper-slide bg-gray-100">
+            <img src="Banner1.png" class="w-full h-full object-cover" alt="Seller Banner" onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg,#023047,#0B4A66)'" />
+          </div>
+          <div class="swiper-slide bg-gray-100">
+            <img src="Banner2.png" class="w-full h-full object-cover" alt="Hostel Banner" onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg,#4FA9D6,#023047)'" />
+          </div>
+          <div class="swiper-slide bg-gray-100">
+            <img src="Banner3.png" class="w-full h-full object-cover" alt="Items Banner" onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg,#84CC16,#0B4A66)'" />
+          </div>
+        </div>
+        <div class="swiper-pagination !bottom-3"></div>
+        <div class="swiper-button-prev !left-3"></div>
+        <div class="swiper-button-next !right-3"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Trust indicators -->
+  <div class="flex flex-wrap items-center gap-2 sm:gap-3 mt-4 sm:mt-5">
+    <span class="trust-pill">
+      <i class="ti ti-shield-check text-sm" style="color: var(--blue-deep);"></i>
+      Verified sellers
+    </span>
+    <span class="trust-pill">
+      <i class="ti ti-percentage text-sm" style="color: var(--blue-deep);"></i>
+      Only 2% commission
+    </span>
+    <span class="trust-pill">
+      <i class="ti ti-home-check text-sm" style="color: var(--blue-deep);"></i>
+      Campus-surveyed hostels
+    </span>
+    <span class="trust-pill hidden sm:inline-flex">
+      <i class="ti ti-wallet text-sm" style="color: var(--blue-deep);"></i>
+      Secure wallet payments
+    </span>
+  </div>
+</section>
+
+<!-- ===================== MARKETPLACE ===================== -->
+<section id="marketplace" class="max-w-6xl mx-auto px-4 sm:px-6 pt-8 sm:pt-12 pb-10 sm:pb-14">
+  <div class="flex items-end justify-between gap-4 mb-5 sm:mb-7">
+    <div>
+      <h2 class="font-display text-xl sm:text-2xl md:text-3xl font-medium" style="color: var(--navy);">Fresh on the marketplace</h2>
+      <p class="text-sm mt-1 hidden sm:block" style="color: var(--navy-soft);">Latest listings from verified student sellers</p>
+    </div>
+    <a href="marketplace.html" class="focus-ring text-sm font-medium shrink-0 hover:underline" style="color: var(--blue-deep);">View all →</a>
+  </div>
+  <div id="marketplace-preview" class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 md:gap-5"></div>
+</section>
+
+<!-- ===================== HOSTELS ===================== -->
+<section id="hostel-preview" class="max-w-6xl mx-auto px-4 sm:px-6 pb-10 sm:pb-14">
+  <div class="flex items-end justify-between gap-4 mb-5 sm:mb-7">
+    <div>
+      <h2 class="font-display text-xl sm:text-2xl md:text-3xl font-medium" style="color: var(--navy);">Verified hostels near campus</h2>
+      <p class="text-sm mt-1 hidden sm:block" style="color: var(--navy-soft);">Personally surveyed before listing</p>
+    </div>
+    <a href="hostels.html" class="focus-ring text-sm font-medium shrink-0 hover:underline" style="color: var(--blue-deep);">View all →</a>
+  </div>
+  <div id="hostel-preview-grid" class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 md:gap-5"></div>
+</section>
+
+<!-- ===================== FEATURE CARDS ===================== -->
+<section id="hostels" class="section-soft border-y border-gray-200/80">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16 grid sm:grid-cols-2 gap-4 sm:gap-6">
+    <div class="feature-card rounded-2xl p-6 sm:p-8 bg-white border border-gray-200/90 shadow-sm">
+      <div class="w-11 h-11 rounded-xl flex items-center justify-center mb-4" style="background: var(--blue);">
+        <i class="ti ti-building-store text-lg" style="color: var(--navy);" aria-hidden="true"></i>
+      </div>
+      <h3 class="font-display text-lg sm:text-xl font-medium mb-2" style="color: var(--navy);">Marketplace</h3>
+      <p class="text-sm leading-relaxed" style="color: var(--navy-soft);">
+        Browse freely, buy instantly from verified sellers. Every transaction runs through a wallet, so payment is never in question.
+      </p>
+    </div>
+    <div class="feature-card rounded-2xl p-6 sm:p-8 bg-white border border-gray-200/90 shadow-sm">
+      <div class="w-11 h-11 rounded-xl flex items-center justify-center mb-4" style="background: var(--navy);">
+        <i class="ti ti-home text-white text-lg" aria-hidden="true"></i>
+      </div>
+      <h3 class="font-display text-lg sm:text-xl font-medium mb-2" style="color: var(--navy);">Hostels</h3>
+      <p class="text-sm leading-relaxed" style="color: var(--navy-soft);">
+        Every hostel is surveyed in person before it's listed. Reserve with a small platform fee, settle rent directly.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== HOW IT WORKS ===================== -->
+<section id="sell" class="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20">
+  <h2 class="font-display text-xl sm:text-2xl md:text-3xl font-medium mb-8 sm:mb-12" style="color: var(--navy);">How it works</h2>
+  <div class="grid sm:grid-cols-3 gap-8 sm:gap-10">
+    <div class="relative">
+      <p class="step-num text-sm mb-2.5">01</p>
+      <h4 class="font-medium mb-1.5 text-[15px]" style="color: var(--navy);">Register</h4>
+      <p class="text-sm leading-relaxed" style="color: var(--navy-soft);">
+        Buyers get a wallet instantly. Sellers register and submit ID for verification.
+      </p>
+    </div>
+    <div class="relative">
+      <p class="step-num text-sm mb-2.5">02</p>
+      <h4 class="font-medium mb-1.5 text-[15px]" style="color: var(--navy);">Get verified</h4>
+      <p class="text-sm leading-relaxed" style="color: var(--navy-soft);">
+        Admin approves sellers. Hostels are personally surveyed before they're listed.
+      </p>
+    </div>
+    <div class="relative">
+      <p class="step-num text-sm mb-2.5">03</p>
+      <h4 class="font-medium mb-1.5 text-[15px]" style="color: var(--navy);">Transact safely</h4>
+      <p class="text-sm leading-relaxed" style="color: var(--navy-soft);">
+        Pay through your wallet. Sellers get paid, the platform takes a small, transparent cut.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer style="background: var(--navy);">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-14 grid sm:grid-cols-3 gap-10">
+    <div>
+      <div class="mb-4">
+        <img
+          src="campus-base-logo.jpeg"
+          alt="Campus Base"
+          class="h-10 w-auto object-contain brightness-0 invert opacity-95"
+        />
+      </div>
+      <p class="text-sm mb-3" style="color: var(--blue);">Stay Connected</p>
+      <div class="flex gap-2">
+        <a href="#" class="w-9 h-9 rounded-lg bg-white/95 flex items-center justify-center hover:bg-white transition" style="color: var(--navy);" aria-label="WhatsApp"><i class="bi bi-whatsapp"></i></a>
+        <a href="#" class="w-9 h-9 rounded-lg bg-white/95 flex items-center justify-center hover:bg-white transition" style="color: var(--navy);" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+        <a href="#" class="w-9 h-9 rounded-lg bg-white/95 flex items-center justify-center hover:bg-white transition" style="color: var(--navy);" aria-label="TikTok"><i class="bi bi-tiktok"></i></a>
+        <a href="#" class="w-9 h-9 rounded-lg bg-white/95 flex items-center justify-center hover:bg-white transition" style="color: var(--navy);" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+      </div>
+    </div>
+
+    <div>
+      <p class="text-xs uppercase tracking-widest mb-3 font-mono" style="color: var(--blue);">Pay with</p>
+      <div class="flex flex-wrap gap-2">
+        <span class="px-3 py-2 rounded-lg text-sm font-medium bg-white/95" style="color: var(--navy);">MTN Mobile Money</span>
+        <span class="px-3 py-2 rounded-lg text-sm font-medium bg-white/95" style="color: var(--navy);">Airtel Money</span>
+      </div>
+    </div>
+
+    <div>
+      <p class="text-xs uppercase tracking-widest mb-3 font-mono" style="color: var(--blue);">Support</p>
+      <div class="space-y-2.5 text-sm">
+        <a href="mailto:support@campusly.ug" class="focus-ring flex items-center gap-2 text-white/95 hover:text-white">
+          <i class="ti ti-mail" aria-hidden="true"></i> support@campusly.ug
+        </a>
+        <a href="tel:+256700000000" class="focus-ring flex items-center gap-2 text-white/95 hover:text-white">
+          <i class="ti ti-phone" aria-hidden="true"></i> +256 700 000 000
+        </a>
+      </div>
+    </div>
+  </div>
+  <div class="border-t px-4 sm:px-6 py-5 text-center" style="border-color: rgba(255,255,255,0.12);">
+    <p class="text-xs" style="color: var(--blue);">&copy; 2026 Campus Base. All rights reserved.</p>
+  </div>
+</footer>
+
+<script src="js/api.js"></script>
+<script src="js/ui-feedback.js"></script>
+<script>
+async function initLandingPage() {
+  renderCartBadge();
+
+  const guestAuthActions = document.getElementById('guest-auth-actions');
+  const accountButton = document.getElementById('landing-account-menu');
+  const accountName = document.getElementById('landing-account-name');
+  try {
+    const user = await api('/api/auth/me', { redirectOn401: false });
+    guestAuthActions.classList.add('hidden');
+    accountButton.classList.remove('hidden');
+    accountName.textContent = user.name || 'Account';
+  } catch {
+    // Keep login / register for signed-out visitors
+  }
+const sellButton = document.getElementById('sell-button');
+
+if (sellButton) {
+  sellButton.addEventListener('click', async () => {
+    try {
+      const user = await api('/api/auth/me', { redirectOn401: false });
+      if (user.role !== 'seller') {
+        if (user.seller_status === 'pending') {
+          showToast('Your seller application is pending approval.', 'error');
+          return;
+        }
+        window.location.href = 'seller-registration.html';
+        return;
+      }
+      if (user.seller_status === 'approved') {
+        window.location.href = 'seller-dashboard.html';
+        return;
+      }
+      showToast('Your seller application is pending approval.', 'error');
+    } catch {
+      const redirect = encodeURIComponent('seller-registration.html');
+      window.location.href = `auth.html?redirect=${redirect}`;
+    }
+  });
+}
+
+  const previewEl = document.getElementById('marketplace-preview');
+  const hostelPreviewEl = document.getElementById('hostel-preview-grid');
+
+  previewEl.innerHTML = '<div class="state-message">Loading preview…</div>';
+  hostelPreviewEl.innerHTML = '<div class="state-message">Loading hostels…</div>';
+
+ try {
+    const data = await api('/api/products?limit=4');
+    const products = Array.isArray(data) ? data : data.products || data.items || [];
+    if (!products.length) {
+      previewEl.innerHTML = '<div class="state-message">No marketplace items available yet.</div>';
+    } else {
+      const limitedProducts = products.slice(0, 4);
+      previewEl.innerHTML = limitedProducts.map(buildProductCard).join('');
+      bindProductCardActions(previewEl, limitedProducts);
+      await loadCardImages(previewEl);
+    }
+  } catch (error) {
+    previewEl.innerHTML = `<div class="state-message">${error.message}</div>`;
+    showToast('Could not load preview. Please try again.', 'error');
+  }
+
+  try {
+    const data = await api('/api/hostels');
+    const hostels = Array.isArray(data) ? data : data.hostels || data.items || [];
+    const previewHostels = hostels.slice(0, 4);
+
+    if (!previewHostels.length) {
+      hostelPreviewEl.innerHTML = '<div class="state-message">No verified hostels available yet.</div>';
+      return;
+    }
+
+    hostelPreviewEl.innerHTML = previewHostels
+      .map((hostel) => renderHostelCard(hostel, 'preview'))
+      .join('');
+    await loadCardImages(hostelPreviewEl);
+  } catch (error) {
+    hostelPreviewEl.innerHTML = `<div class="state-message">${error.message}</div>`;
+    showToast('Could not load hostels. Please try again.', 'error');
+  }
+}
+initLandingPage();
+
+/* Collapse promo bar on scroll */
+const dealsBar = document.getElementById('dealsBar');
+window.addEventListener('scroll', () => {
+  if (window.scrollY > 36) {
+    dealsBar.classList.add('collapsed');
+  } else {
+    dealsBar.classList.remove('collapsed');
+  }
+}, { passive: true });
+
+/* Swiper */
+new Swiper(".mySwiper", {
+  loop: true,
+  autoplay: { delay: 6000, disableOnInteraction: false },
+  pagination: { el: ".swiper-pagination", clickable: true },
+  navigation: { nextEl: ".swiper-button-next", prevEl: ".swiper-button-prev" },
+  effect: "slide",
+  speed: 500
+});
+</script>
+
+</body>
+</html>
+
+

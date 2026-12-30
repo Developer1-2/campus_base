@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Campus Base — Wallet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/dist/tabler-icons.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  :root {
+    --blue: #8ECAE6;
+    --blue-deep: #4FA9D6;
+    --navy: #023047;
+    --navy-soft: #0B4A66;
+    --gray: #E5E7EB;
+    --ink: #0B2635;
+    --green: #2A9D5C;
+    --red: #C1443C;
+    --surface: #F8FAFB;
+  }
+
+  * { font-family: 'Inter', sans-serif; }
+  .font-display { font-family: 'Fraunces', serif; }
+  .font-mono { font-family: 'IBM Plex Mono', monospace; }
+  body { background: var(--surface); color: var(--ink); }
+  a, button { transition: all 0.18s ease; }
+
+  .focus-ring:focus-visible {
+    outline: 2px solid var(--navy);
+    outline-offset: 2px;
+  }
+
+  /* Tabs */
+  .tab-btn {
+    padding: 0.5rem 1.15rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    border-radius: 999px;
+    color: var(--navy-soft);
+    transition: background 0.18s ease, color 0.18s ease;
+  }
+  .tab-btn.active {
+    background: var(--navy);
+    color: white;
+  }
+  .tab-btn:not(.active):hover {
+    background: rgba(2, 48, 71, 0.06);
+  }
+
+  /* Transaction icon */
+  .tx-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  /* Cart badge */
+  .cart-badge {
+    background: var(--navy);
+    color: white;
+    font-size: 10px;
+    font-weight: 600;
+    min-width: 16px;
+    height: 16px;
+    border-radius: 999px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    top: -4px;
+    right: -6px;
+  }
+
+  /* Balance card */
+  .balance-card {
+    background: linear-gradient(145deg, var(--navy) 0%, #034a6b 100%);
+    position: relative;
+    overflow: hidden;
+  }
+  .balance-card::after {
+    content: "";
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    background: rgba(142, 202, 230, 0.12);
+    top: -50px;
+    right: -40px;
+    pointer-events: none;
+  }
+
+  /* Top-up / action buttons */
+  .provider-btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 0.875rem 1rem;
+    border-radius: 12px;
+    border: 1px solid var(--gray);
+    background: #fff;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--navy);
+    transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+  }
+  .provider-btn:hover {
+    border-color: var(--blue-deep);
+    background: #F7FBFD;
+    box-shadow: 0 2px 8px -2px rgba(2, 48, 71, 0.06);
+  }
+
+  /* Stat cards */
+  .stat-card {
+    background: #fff;
+    border: 1px solid var(--gray);
+    border-radius: 1rem;
+    transition: box-shadow 0.2s ease;
+  }
+  .stat-card:hover {
+    box-shadow: 0 6px 20px -6px rgba(2, 48, 71, 0.08);
+  }
+
+  /* Transaction row */
+  .tx-row {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+    padding: 1rem 1.25rem;
+    transition: background 0.15s ease;
+  }
+  .tx-row:hover {
+    background: #F9FBFC;
+  }
+
+  /* Status pill */
+  .status-pill {
+    display: inline-block;
+    font-size: 0.65rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    padding: 0.15rem 0.45rem;
+    border-radius: 999px;
+    background: #F0F4F6;
+    color: var(--navy-soft);
+  }
+
+  /* Empty / loading state */
+  .state-msg {
+    padding: 2.5rem 1.5rem;
+    text-align: center;
+    font-size: 0.875rem;
+    color: var(--navy-soft);
+  }
+</style>
+</head>
+<body class="antialiased">
+
+<!-- ===================== HEADER ===================== -->
+<header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-gray-200/80">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-4">
+    <a href="landing-page.html" class="focus-ring flex items-center gap-2 shrink-0 rounded-lg">
+      <img
+          src="campus-base-logo.jpeg"
+          alt="Campus Base — Student Hub & Marketplace"
+          class="h-11 sm:h-14 md:h-19 w-auto object-contain"
+        />
+      <span class="font-display text-lg font-medium hidden sm:block" style="color: var(--navy);">Campus Base</span>
+    </a>
+
+    <div class="flex items-center gap-2.5">
+      <a href="cart.html" class="focus-ring relative w-9 h-9 rounded-lg flex items-center justify-center border border-gray-200 hover:bg-gray-50" style="color: var(--navy);" aria-label="View cart">
+        <i class="bi bi-cart4 text-lg"></i>
+        <span class="cart-badge">2</span>
+      </a>
+
+      <button class="focus-ring flex items-center gap-2 pl-1 pr-2.5 py-1 rounded-full border border-gray-200 hover:bg-gray-50" aria-label="Account menu">
+        <span class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-medium text-white" style="background: var(--navy);"><i class="bi bi-person-fill-check"></i></span>
+        <span class="text-sm font-medium hidden sm:block" style="color: var(--navy);">Menu</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ===================== MAIN ===================== -->
+<main class="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
+
+  <!-- Title + Tabs -->
+  <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-7 sm:mb-8">
+    <div>
+      <h1 class="font-display text-2xl sm:text-3xl font-medium" style="color: var(--navy);">Wallet</h1>
+      <p class="text-sm mt-1" style="color: var(--navy-soft);">Manage your balance and transactions</p>
+    </div>
+    <div class="flex gap-1 p-1 rounded-full self-start" style="background: #E8EEF1;">
+      <button id="tab-buyer" class="tab-btn focus-ring active" onclick="showView('buyer')">Buyer</button>
+      <button id="tab-seller" class="tab-btn focus-ring" onclick="showView('seller')">Seller</button>
+    </div>
+  </div>
+
+  <!-- ========== BUYER VIEW ========== -->
+  <div id="view-buyer">
+    <div class="grid md:grid-cols-2 gap-4 sm:gap-5 mb-6 sm:mb-8">
+      <!-- Balance -->
+      <div class="balance-card rounded-2xl p-6 sm:p-7 text-white relative">
+        <p class="text-xs uppercase tracking-widest font-mono mb-2 relative z-10" style="color: var(--blue);">Available balance</p>
+        <p id="buyer-balance" class="font-display text-3xl sm:text-4xl font-medium mb-6 relative z-10">—</p>
+        <button class="focus-ring relative z-10 inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl text-sm font-medium topup-button hover:opacity-90" data-provider="MTN" style="background: var(--blue); color: var(--navy);">
+          <i class="ti ti-plus text-base"></i> Top up
+        </button>
+      </div>
+
+      <!-- Top-up providers -->
+      <div class="rounded-2xl p-5 sm:p-6 bg-white border border-gray-200 shadow-sm">
+        <p class="text-sm font-medium mb-4" style="color: var(--navy);">Top up with</p>
+        <div class="space-y-2.5">
+          <button class="provider-btn focus-ring topup-button" data-provider="MTN">
+            <span class="flex items-center gap-2.5">
+              <span class="w-8 h-8 rounded-lg flex items-center justify-center" style="background: #FFF3E0;">
+                <i class="ti ti-device-mobile" style="color: #F57C00;"></i>
+              </span>
+              MTN Mobile Money
+            </span>
+            <i class="ti ti-chevron-right text-lg" style="color: var(--navy-soft);"></i>
+          </button>
+          <button class="provider-btn focus-ring topup-button" data-provider="AIRTEL">
+            <span class="flex items-center gap-2.5">
+              <span class="w-8 h-8 rounded-lg flex items-center justify-center" style="background: #FFEBEE;">
+                <i class="ti ti-device-mobile" style="color: #E53935;"></i>
+              </span>
+              Airtel Money
+            </span>
+            <i class="ti ti-chevron-right text-lg" style="color: var(--navy-soft);"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Transaction history -->
+    <div class="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden">
+      <div class="px-5 sm:px-6 pt-5 pb-3 flex items-center justify-between">
+        <p class="text-sm font-medium" style="color: var(--navy);">Transaction history</p>
+      </div>
+      <div id="buyer-transactions" class="divide-y divide-gray-100"></div>
+    </div>
+  </div>
+
+  <!-- ========== SELLER VIEW ========== -->
+  <div id="view-seller" class="hidden">
+    <div class="grid sm:grid-cols-3 gap-4 sm:gap-5 mb-6 sm:mb-8">
+      <!-- Balance -->
+      <div class="balance-card rounded-2xl p-6 text-white relative sm:col-span-1">
+        <p class="text-xs uppercase tracking-widest font-mono mb-2 relative z-10" style="color: var(--blue);">Available balance</p>
+        <p id="seller-balance" class="font-display text-2xl sm:text-3xl font-medium mb-5 relative z-10">—</p>
+        <button id="withdraw-button" class="focus-ring relative z-10 inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl text-sm font-medium hover:opacity-90" style="background: var(--blue); color: var(--navy);">
+          <i class="ti ti-arrow-up-right text-base"></i> Withdraw
+        </button>
+      </div>
+
+      <!-- This month's sales -->
+      <div class="stat-card p-5 sm:p-6">
+        <p class="text-xs uppercase tracking-widest font-mono mb-2" style="color: var(--navy-soft);">This month's sales</p>
+        <p id="seller-sales" class="font-display text-2xl sm:text-3xl font-medium mb-1" style="color: var(--navy);">—</p>
+        <p id="seller-sales-count" class="text-xs" style="color: var(--navy-soft);"></p>
+      </div>
+
+      <!-- Commission -->
+      <div class="stat-card p-5 sm:p-6">
+        <p class="text-xs uppercase tracking-widest font-mono mb-2" style="color: var(--navy-soft);">Commission paid</p>
+        <p id="seller-commission" class="font-display text-2xl sm:text-3xl font-medium mb-1" style="color: var(--navy);">—</p>
+        <p class="text-xs" style="color: var(--navy-soft);">UGX at 2% per sale</p>
+      </div>
+    </div>
+
+    <!-- Transaction history -->
+    <div class="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden">
+      <div class="px-5 sm:px-6 pt-5 pb-3">
+        <p class="text-sm font-medium" style="color: var(--navy);">Transaction history</p>
+      </div>
+      <div id="seller-transactions" class="divide-y divide-gray-100"></div>
+    </div>
+  </div>
+
+</main>
+
+<script src="js/api.js"></script>
+<script>
+let walletUser;
+
+function showView(view) {
+  const isSeller = walletUser?.role === 'seller';
+  const isBuyerView = view !== 'seller' || !isSeller;
+  document.getElementById('view-buyer').classList.toggle('hidden', !isBuyerView);
+  document.getElementById('view-seller').classList.toggle('hidden', isBuyerView);
+  document.getElementById('tab-buyer').classList.toggle('active', isBuyerView);
+  document.getElementById('tab-seller').classList.toggle('active', !isBuyerView);
+}
+
+function transactionDate(value) {
+  return value ? new Date(value).toLocaleString() : '';
+}
+
+function renderTransactions(containerId, transactions) {
+  const container = document.getElementById(containerId);
+  if (!transactions.length) {
+    container.innerHTML = '<p class="state-msg">No transactions yet.</p>';
+    return;
+  }
+  container.innerHTML = transactions.map((transaction) => {
+    const incoming = Number(transaction.amount) >= 0;
+    const color = incoming ? 'var(--green)' : 'var(--red)';
+    const bg = incoming ? '#E9F6EE' : '#FCEBEA';
+    const icon = incoming ? 'ti-arrow-down-left' : 'ti-arrow-up-right';
+    return `
+      <div class="tx-row">
+        <div class="tx-icon" style="background: ${bg};">
+          <i class="ti ${icon} text-lg" style="color: ${color};" aria-hidden="true"></i>
+        </div>
+        <div class="flex-1 min-w-0">
+          <p class="text-sm font-medium truncate" style="color: var(--ink);">${transaction.description || transaction.type}</p>
+          <p class="text-xs mt-0.5 flex flex-wrap items-center gap-1.5" style="color: var(--navy-soft);">
+            <span>${transactionDate(transaction.created_at)}</span>
+            <span class="status-pill">${transaction.status || '—'}</span>
+          </p>
+        </div>
+        <p class="font-mono text-sm font-semibold shrink-0" style="color: ${color};">${formatMoney(transaction.amount)}</p>
+      </div>`;
+  }).join('');
+}
+
+function renderWallet(wallet) {
+  const transactions = Array.isArray(wallet.transactions) ? wallet.transactions : [];
+  document.getElementById('buyer-balance').textContent = formatMoney(wallet.balance);
+  document.getElementById('seller-balance').textContent = formatMoney(wallet.balance);
+
+  const buyerTransactions = transactions.filter((t) => ['topup', 'purchase', 'reservation_fee'].includes(t.type));
+  const sellerTransactions = transactions.filter((t) => ['sale', 'withdrawal'].includes(t.type));
+  renderTransactions('buyer-transactions', buyerTransactions);
+  renderTransactions('seller-transactions', sellerTransactions);
+
+  const sales = sellerTransactions.filter((t) => t.type === 'sale');
+  const salesTotal = sales.reduce((sum, t) => sum + Number(t.amount || 0), 0);
+  const commissionTotal = salesTotal * 0.02 / 0.98;
+  document.getElementById('seller-sales').textContent = formatMoney(salesTotal);
+  document.getElementById('seller-sales-count').textContent = `UGX across ${sales.length} items sold`;
+  document.getElementById('seller-commission').textContent = formatMoney(commissionTotal);
+}
+
+async function loadWallet() {
+  const wallet = await api('/api/wallet');
+  renderWallet(wallet);
+}
+
+async function startTopup(provider) {
+  const amount = Number(window.prompt(`Enter ${provider} top-up amount in UGX`));
+  if (!amount || amount <= 0) return;
+  await api('/api/wallet/topup', { method: 'POST', body: { provider, amount } });
+  await loadWallet();
+  showToast('Top-up request submitted');
+}
+
+async function startWithdrawal() {
+  const amount = Number(window.prompt('Enter withdrawal amount in UGX'));
+  const provider = String(window.prompt('Enter withdrawal provider: MTN or AIRTEL') || '').toUpperCase();
+  const phoneNumber = window.prompt('Enter the phone number for this withdrawal');
+  if (!amount || amount <= 0 || !['MTN', 'AIRTEL'].includes(provider) || !phoneNumber) return;
+  await api('/api/wallet/withdraw', { method: 'POST', body: { provider, amount, phone_number: phoneNumber } });
+  await loadWallet();
+  showToast('Withdrawal request submitted');
+}
+
+async function initWalletPage() {
+  enforcePhoneCompletionIfNeeded();
+  try {
+    walletUser = await api('/api/auth/me', { redirectOn401: false });
+  } catch {
+    window.location.href = 'auth.html?redirect=wallet.html';
+    return;
+  }
+  renderCartBadge();
+  if (walletUser.role !== 'seller') {
+    document.getElementById('tab-seller').classList.add('hidden');
+  }
+  showView(walletUser.role === 'seller' ? 'seller' : 'buyer');
+  try {
+    await loadWallet();
+  } catch (error) {
+    showToast(error.message || 'Could not load wallet', 'error');
+  }
+  document.querySelectorAll('.topup-button').forEach((button) => {
+    button.addEventListener('click', () => startTopup(button.dataset.provider).catch((error) => showToast(error.message, 'error')));
+  });
+  document.getElementById('withdraw-button').addEventListener('click', () => startWithdrawal().catch((error) => showToast(error.message, 'error')));
+}
+
+initWalletPage();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Campus Base — Marketplace</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/dist/tabler-icons.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  :root {
+    --blue: #8ECAE6;
+    --blue-deep: #4FA9D6;
+    --navy: #023047;
+    --navy-soft: #0B4A66;
+    --gray: #E5E7EB;
+    --ink: #0B2635;
+    --green: #2A9D5C;
+  }
+
+  * { font-family: 'Inter', sans-serif; }
+  .font-display { font-family: 'Fraunces', serif; }
+  .font-mono { font-family: 'IBM Plex Mono', monospace; }
+  body { background: #F4F7F9; color: var(--ink); }
+
+  a, button { transition: all 0.18s ease; }
+
+  .focus-ring:focus-visible {
+    outline: 2px solid var(--navy);
+    outline-offset: 2px;
+  }
+
+  .search-wrap {
+    border: 1px solid var(--gray);
+    background: #fff;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  .search-wrap:focus-within {
+    border-color: var(--blue-deep);
+    box-shadow: 0 0 0 3px rgba(79, 169, 214, 0.18);
+  }
+
+  .cart-badge {
+    background: var(--navy);
+    color: white;
+    font-size: 10px;
+    min-width: 16px;
+    height: 16px;
+    border-radius: 999px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    top: -4px;
+    right: -6px;
+    font-weight: 600;
+  }
+
+  .filter-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 12px;
+    border-radius: 10px;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--navy-soft);
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  .filter-link:hover { background: #EEF4F8; color: var(--navy); }
+  .filter-link.active {
+    background: var(--navy);
+    color: white;
+  }
+  .filter-link span {
+    font-size: 12px;
+    opacity: 0.75;
+    font-weight: 400;
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 5px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--gray);
+    background: #fff;
+    color: var(--navy-soft);
+  }
+
+  .card {
+    border: 1px solid var(--gray);
+    border-radius: 14px;
+    overflow: hidden;
+    background: white;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+  }
+  .card:hover {
+    border-color: var(--blue-deep);
+    box-shadow: 0 10px 28px -10px rgba(2, 48, 71, 0.12);
+    transform: translateY(-2px);
+  }
+
+  input, select {
+    border: 1px solid var(--gray);
+    border-radius: 10px;
+    padding: 9px 12px;
+    font-size: 13.5px;
+    color: var(--ink);
+    outline: none;
+    background: white;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  input:focus, select:focus {
+    border-color: var(--blue-deep);
+    box-shadow: 0 0 0 3px rgba(79, 169, 214, 0.15);
+  }
+
+  /* Mobile filter drawer */
+  .filters-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(2, 48, 71, 0.4);
+    z-index: 40;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+  }
+  .filters-overlay.open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  @media (max-width: 767px) {
+    .filters-panel {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      background: #fff;
+      border-radius: 20px 20px 0 0;
+      max-height: 80vh;
+      overflow-y: auto;
+      transform: translateY(100%);
+      transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 -8px 40px -8px rgba(2, 48, 71, 0.2);
+      padding: 1.25rem 1.25rem 2rem;
+    }
+    .filters-panel.open {
+      transform: translateY(0);
+    }
+  }
+
+  /* Pagination buttons */
+  #pagination button {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    font-size: 13.5px;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--gray);
+    background: #fff;
+    color: var(--navy);
+  }
+  #pagination button:hover:not(:disabled) {
+    background: #F0F7FB;
+  }
+  #pagination button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+</style>
+</head>
+<body class="antialiased">
+
+<!-- Mobile filters overlay -->
+<div id="filters-overlay" class="filters-overlay md:hidden" onclick="closeFilters()"></div>
+
+<!-- Header -->
+<header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-gray-200">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3">
+    <div class="flex items-center gap-3">
+      <!-- Logo -->
+         <img
+          src="campus-base-logo.jpeg"
+          alt="Campus Base — Student Hub & Marketplace"
+          class="h-9 sm:h-10 md:h-11 w-auto object-contain"
+        />
+        <span class="font-display text-lg font-medium hidden sm:block" style="color: var(--navy);">Campus Base</span>
+      </a>
+
+      <!-- Search (desktop) -->
+      <div class="hidden md:flex flex-1 max-w-md mx-auto">
+        <div class="search-wrap flex items-center gap-2 rounded-xl w-full px-3 py-1.5">
+          <i class="ti ti-search text-base" style="color: var(--navy-soft);" aria-hidden="true"></i>
+          <input
+            type="text"
+            placeholder="Search textbooks, gadgets, clothes..."
+            class="flex-1 text-sm outline-none bg-transparent py-1.5 border-none p-0"
+            style="color: var(--ink);"
+            aria-label="Search marketplace"
+          />
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div class="flex items-center gap-2 ml-auto shrink-0">
+        <a href="cart.html" class="focus-ring relative w-9 h-9 rounded-lg flex items-center justify-center border border-gray-200 hover:bg-gray-50" style="color: var(--navy);" aria-label="View cart">
+          <i class="bi bi-cart4 text-lg"></i>
+          <span class="cart-badge">2</span>
+        </a>
+        <button class="focus-ring flex items-center gap-2 pl-1 pr-2.5 sm:pr-3 py-1 rounded-full border border-gray-200 hover:bg-gray-50" aria-label="Account menu">
+          <span class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-medium text-white" style="background: var(--navy);"><i class="bi bi-person-fill-check"></i></span>
+          <span class="text-sm font-medium hidden sm:block" style="color: var(--navy);">Menu</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile search -->
+    <div class="md:hidden mt-3">
+      <div class="search-wrap flex items-center gap-2 rounded-xl w-full px-3 py-1.5">
+        <i class="ti ti-search text-base" style="color: var(--navy-soft);" aria-hidden="true"></i>
+        <input
+          type="text"
+          placeholder="Search the marketplace..."
+          class="flex-1 text-sm outline-none bg-transparent py-1.5 border-none p-0"
+          style="color: var(--ink);"
+          aria-label="Search marketplace"
+        /> <button class="focus-ring text-sm font-medium px-3 py-1.5 rounded-lg text-white shrink-0 hover:opacity-90" style="background: var(--navy);">
+            <i class="bi bi-search"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+  <!-- Page header -->
+  <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+    <div>
+      <h1 class="font-display text-2xl sm:text-3xl font-medium" style="color: var(--navy);">Marketplace</h1>
+      <p id="marketplace-summary" class="text-sm mt-1" style="color: var(--navy-soft);">Loading items…</p>
+    </div>
+    <div class="flex items-center gap-2">
+      <!-- Mobile filters button -->
+      <button
+        onclick="openFilters()"
+        class="md:hidden focus-ring flex items-center gap-2 px-3.5 py-2 rounded-xl border border-gray-200 bg-white text-sm font-medium hover:bg-gray-50"
+        style="color: var(--navy);"
+      >
+        <i class="ti ti-filter text-base"></i>
+        Filters
+      </button>
+      <select id="sort-select" class="text-sm">
+        <option value="newest">Newest first</option>
+        <option value="price_asc">Price: Low to high</option>
+        <option value="price_desc">Price: High to low</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="grid md:grid-cols-[220px_1fr] gap-6 lg:gap-8 items-start">
+
+    <!-- Filters sidebar / mobile drawer -->
+    <aside id="filters-panel" class="filters-panel md:block space-y-6 md:space-y-7">
+      <!-- Mobile drawer header -->
+      <div class="md:hidden flex items-center justify-between mb-2 pb-3 border-b border-gray-100">
+        <span class="font-display font-medium text-base" style="color: var(--navy);">Filters</span>
+        <button class="focus-ring w-8 h-8 rounded-lg flex items-center justify-center hover:bg-gray-100" onclick="closeFilters()" aria-label="Close filters">
+          <i class="ti ti-x text-lg" style="color: var(--navy);"></i>
+        </button>
+      </div>
+
+      <!-- Category -->
+      <div>
+        <p class="text-xs uppercase tracking-widest font-mono mb-2.5" style="color: var(--navy-soft);">Category</p>
+        <div id="category-filters" class="space-y-0.5">
+          <div class="filter-link active" data-category="">All items <span>184</span></div>
+          <div class="filter-link" data-category="Textbooks">Textbooks <span>52</span></div>
+          <div class="filter-link" data-category="Electronics">Electronics <span>38</span></div>
+          <div class="filter-link" data-category="Clothing">Clothing <span>44</span></div>
+          <div class="filter-link" data-category="Food & snacks">Food &amp; snacks <span>21</span></div>
+          <div class="filter-link" data-category="Other">Other <span>29</span></div>
+        </div>
+      </div>
+
+      <!-- Price range -->
+      <div>
+        <p class="text-xs uppercase tracking-widest font-mono mb-2.5" style="color: var(--navy-soft);">Price range (UGX)</p>
+        <div class="flex items-center gap-2">
+          <input type="text" placeholder="Min" class="w-full">
+          <span class="text-sm" style="color: var(--navy-soft);">–</span>
+          <input type="text" placeholder="Max" class="w-full">
+        </div>
+      </div>
+
+      <!-- Seller -->
+      <div>
+        <p class="text-xs uppercase tracking-widest font-mono mb-2.5" style="color: var(--navy-soft);">Seller</p>
+        <label class="flex items-center gap-2.5 text-sm cursor-pointer" style="color: var(--navy-soft);">
+          <input type="checkbox" class="w-4 h-4 rounded" style="accent-color: var(--navy);" checked>
+          Verified only
+        </label>
+      </div>
+
+      <!-- Mobile apply button -->
+      <button
+        onclick="closeFilters()"
+        class="md:hidden focus-ring w-full py-3 rounded-xl text-white font-medium text-sm mt-2"
+        style="background: var(--navy);"
+      >
+        Show results
+      </button>
+    </aside>
+
+    <!-- Products area -->
+    <div class="min-w-0">
+      <!-- Active filter chips (visual only for now) -->
+      <div class="flex gap-2 mb-5 flex-wrap">
+        <span class="chip">All categories</span>
+        <span class="chip">Verified sellers</span>
+      </div>
+
+      <div id="marketplace-banner" class="hidden text-sm rounded-xl px-4 py-3 mb-4" style="background: #FCEBEA; color: #C1443C;"></div>
+
+      <div id="product-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4 lg:gap-5"></div>
+
+      <div id="pagination" class="flex items-center justify-center gap-1.5 mt-8 sm:mt-10"></div>
+    </div>
+  </div>
+</main>
+
+<script>
+function openFilters() {
+  document.getElementById('filters-panel').classList.add('open');
+  document.getElementById('filters-overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeFilters() {
+  document.getElementById('filters-panel').classList.remove('open');
+  document.getElementById('filters-overlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+</script>
+<script src="js/api.js"></script>
+<script src="js/ui-feedback.js"></script>
+<script>
+const marketplaceState = {
+  query: '',
+  category: '',
+  sort: 'newest',
+  debounceTimer: null,
+};
+
+function updateMarketplaceSummary(count) {
+  document.getElementById('marketplace-summary').textContent = `${count} items from verified student sellers`;
+}
+
+function renderMarketplaceProducts(products) {
+  const grid = document.getElementById('product-grid');
+  if (!products.length) {
+    grid.innerHTML = `
+      <div class="col-span-full text-center py-16">
+        <div class="w-14 h-14 rounded-2xl mx-auto mb-4 flex items-center justify-center" style="background: #E6F1FB;">
+          <i class="ti ti-package-off text-2xl" style="color: var(--navy);"></i>
+        </div>
+        <p class="text-sm font-medium mb-1" style="color: var(--navy);">No products found</p>
+        <p class="text-sm" style="color: var(--navy-soft);">Try adjusting your filters or search.</p>
+      </div>`;
+    updateMarketplaceSummary(0);
+    return;
+  }
+
+  grid.innerHTML = products.map(buildProductCard).join('');
+  updateMarketplaceSummary(products.length);
+  bindProductCardActions(grid, products);
+  loadCardImages(grid);
+}
+
+function setActiveCategory(selectedLink) {
+  document.querySelectorAll('#category-filters .filter-link').forEach((link) => {
+    link.classList.toggle('active', link === selectedLink);
+  });
+}
+
+// pagination state
+const pager = { pageSize: 12, currentPage: 1, totalPages: 1, fullProducts: [] };
+
+function renderPagination() {
+  const container = document.getElementById('pagination');
+  container.innerHTML = '';
+  if (pager.totalPages <= 1) return;
+
+  const createBtn = (label, disabled) => {
+    const b = document.createElement('button');
+    b.className = 'focus-ring';
+    if (disabled) b.disabled = true;
+    b.innerHTML = label;
+    return b;
+  };
+
+  const prev = createBtn('<i class="ti ti-chevron-left" aria-hidden="true"></i>', pager.currentPage <= 1);
+  prev.addEventListener('click', () => { pager.currentPage = Math.max(1, pager.currentPage - 1); applyFiltersAndRender(); });
+  container.appendChild(prev);
+
+  const start = Math.max(1, pager.currentPage - 2);
+  const end = Math.min(pager.totalPages, pager.currentPage + 2);
+  for (let i = start; i <= end; i++) {
+    const btn = createBtn(String(i), false);
+    if (i === pager.currentPage) {
+      btn.style.background = 'var(--navy)';
+      btn.style.color = 'white';
+      btn.style.borderColor = 'var(--navy)';
+    }
+    btn.addEventListener('click', () => { pager.currentPage = i; applyFiltersAndRender(); });
+    container.appendChild(btn);
+  }
+
+  const next = createBtn('<i class="ti ti-chevron-right" aria-hidden="true"></i>', pager.currentPage >= pager.totalPages);
+  next.addEventListener('click', () => { pager.currentPage = Math.min(pager.totalPages, pager.currentPage + 1); applyFiltersAndRender(); });
+  container.appendChild(next);
+}
+
+function applyFiltersAndRender() {
+  const all = pager.fullProducts || [];
+  let filtered = all.slice();
+  if (marketplaceState.query) {
+    const q = marketplaceState.query.toLowerCase();
+    filtered = filtered.filter(p => (p.title || p.name || '').toLowerCase().includes(q) || (p.description || '').toLowerCase().includes(q));
+  }
+  if (marketplaceState.category) {
+    filtered = filtered.filter(p => (p.category || '').toLowerCase() === marketplaceState.category.toLowerCase());
+  }
+  if (marketplaceState.sort === 'price_asc') filtered.sort((a,b)=>Number(a.price||0)-Number(b.price||0));
+  else if (marketplaceState.sort === 'price_desc') filtered.sort((a,b)=>Number(b.price||0)-Number(a.price||0));
+  else filtered.sort((a,b)=> new Date(b.created_at || 0) - new Date(a.created_at || 0));
+
+  pager.totalPages = Math.max(1, Math.ceil(filtered.length / pager.pageSize));
+  pager.currentPage = Math.min(pager.currentPage, pager.totalPages);
+  const start = (pager.currentPage - 1) * pager.pageSize;
+  const pageItems = filtered.slice(start, start + pager.pageSize);
+
+  renderMarketplaceProducts(pageItems);
+  renderPagination();
+}
+
+async function loadMarketplace() {
+  try {
+    renderCartBadge();
+    const data = await api(`/api/products`);
+    const products = Array.isArray(data) ? data : data.products || data.items || [];
+    pager.fullProducts = products;
+    pager.currentPage = 1;
+    applyFiltersAndRender();
+  } catch (error) {
+    document.getElementById('product-grid').innerHTML = `
+      <div class="col-span-full text-center py-16">
+        <p class="text-sm" style="color: var(--navy-soft);">${error.message}</p>
+      </div>`;
+    showToast('Could not load marketplace. Please try again.', 'error');
+  }
+}
+
+// Wire search inputs (desktop + mobile)
+document.querySelectorAll('input[placeholder*="Search"]').forEach((searchInput) => {
+  searchInput.addEventListener('input', (event) => {
+    clearTimeout(marketplaceState.debounceTimer);
+    marketplaceState.debounceTimer = setTimeout(() => {
+      marketplaceState.query = event.target.value.trim();
+      // Keep both search inputs in sync
+      document.querySelectorAll('input[placeholder*="Search"]').forEach(inp => {
+        if (inp !== event.target) inp.value = event.target.value;
+      });
+      applyFiltersAndRender();
+    }, 300);
+  });
+});
+
+document.getElementById('sort-select').addEventListener('change', (event) => {
+  marketplaceState.sort = event.target.value;
+  applyFiltersAndRender();
+});
+
+document.querySelectorAll('#category-filters .filter-link').forEach((link) => {
+  link.addEventListener('click', () => {
+    marketplaceState.category = link.dataset.category || '';
+    setActiveCategory(link);
+    applyFiltersAndRender();
+  });
+});
+
+loadMarketplace();
+</script>
+</body>
+</html>

@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Campus Base — Become a seller</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/dist/tabler-icons.min.css">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  :root {
+    --blue: #8ECAE6;
+    --blue-deep: #4FA9D6;
+    --navy: #023047;
+    --navy-soft: #0B4A66;
+    --gray: #E5E7EB;
+    --ink: #0B2635;
+  }
+
+  * { font-family: 'Inter', sans-serif; }
+  .font-display { font-family: 'Fraunces', serif; }
+  .font-mono { font-family: 'IBM Plex Mono', monospace; }
+
+  body {
+    background: linear-gradient(165deg, #F8FAFB 0%, #EEF4F7 45%, #F4F8FA 100%);
+    color: var(--ink);
+    min-height: 100vh;
+  }
+
+  a, button { transition: all 0.18s ease; }
+
+  .focus-ring:focus-visible {
+    outline: 2px solid var(--navy);
+    outline-offset: 2px;
+  }
+
+  /* Form controls */
+  .form-input,
+  .form-select,
+  .form-textarea {
+    width: 100%;
+    border: 1px solid var(--gray);
+    border-radius: 12px;
+    padding: 11px 14px;
+    font-size: 14px;
+    color: var(--ink);
+    background: #fff;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  .form-input::placeholder,
+  .form-textarea::placeholder { color: #9CA3AF; }
+  .form-input:focus,
+  .form-select:focus,
+  .form-textarea:focus {
+    border-color: var(--blue-deep);
+    box-shadow: 0 0 0 3px rgba(79, 169, 214, 0.18);
+  }
+  .form-select {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%230B4A66' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    padding-right: 40px;
+  }
+  .form-textarea { resize: vertical; min-height: 88px; }
+
+  label {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--navy-soft);
+    display: block;
+    margin-bottom: 6px;
+  }
+
+  /* Cards */
+  .section-card {
+    background: #fff;
+    border-radius: 18px;
+    border: 1px solid rgba(229, 231, 235, 0.9);
+    box-shadow:
+      0 2px 4px rgba(2, 48, 71, 0.03),
+      0 8px 24px -6px rgba(2, 48, 71, 0.08);
+  }
+
+  /* Upload zone */
+  .upload-box {
+    border: 1.5px dashed #D1D5DB;
+    border-radius: 14px;
+    padding: 28px 20px;
+    text-align: center;
+    cursor: pointer;
+    background: #FAFCFD;
+    transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+  }
+  .upload-box:hover,
+  .upload-box.drag-over {
+    border-color: var(--blue-deep);
+    background: #F0F7FB;
+    box-shadow: 0 0 0 3px rgba(79, 169, 214, 0.12);
+  }
+  .upload-box.has-file {
+    border-style: solid;
+    border-color: var(--blue-deep);
+    background: #F0F7FB;
+  }
+
+  /* Step indicator */
+  .step-dot {
+    width: 28px;
+    height: 28px;
+    border-radius: 999px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+  .step-dot.active {
+    background: var(--navy);
+    color: white;
+    box-shadow: 0 2px 8px rgba(2, 48, 71, 0.2);
+  }
+  .step-dot.inactive {
+    background: #E5E7EB;
+    color: var(--navy-soft);
+  }
+
+  /* Primary button */
+  .btn-primary {
+    background: var(--navy);
+    color: white;
+    border-radius: 12px;
+    font-weight: 500;
+    font-size: 14px;
+    padding: 13px 18px;
+    width: 100%;
+    box-shadow: 0 2px 12px rgba(2, 48, 71, 0.18);
+  }
+  .btn-primary:hover {
+    opacity: 0.93;
+    transform: translateY(-1px);
+  }
+  .btn-primary:active { transform: translateY(0); }
+
+  /* Checkbox */
+  .check-box {
+    width: 18px;
+    height: 18px;
+    border-radius: 5px;
+    border: 1.5px solid var(--gray);
+    accent-color: var(--navy);
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .fade-up {
+      animation: fadeUp 0.5s ease both;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  }
+</style>
+</head>
+<body class="antialiased">
+
+<header class="px-5 sm:px-8 py-4 border-b border-gray-200/80 bg-white/80 backdrop-blur-sm sticky top-0 z-20">
+  <a href="landing-page.html" class="focus-ring flex items-center gap-2.5 w-fit rounded-lg">
+     <img
+          src="campus-base-logo.jpeg"
+          alt="Campus Base — Student Hub & Marketplace"
+          class="h-11 sm:h-14 md:h-19 w-auto object-contain"
+        />
+    <span class="font-display text-lg font-medium" style="color: var(--navy);">Campus Base</span>
+  </a>
+</header>
+
+<main class="max-w-2xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+
+  <!-- Page intro -->
+  <div class="fade-up mb-8 sm:mb-10">
+    <p class="font-mono text-[11px] uppercase tracking-widest mb-2.5 font-medium" style="color: var(--blue-deep);">Seller registration</p>
+    <h1 class="font-display text-2xl sm:text-3xl font-medium leading-tight mb-2.5" style="color: var(--navy);">
+      Start selling on Campus Base
+    </h1>
+    <p class="text-sm leading-relaxed max-w-xl" style="color: var(--navy-soft);">
+      This creates your account and sends your seller application to the admin team for verification — it usually takes 1–2 days.
+      Already have a buyer account?
+      <a href="seller-apply.html" class="focus-ring font-medium hover:underline" style="color: var(--blue-deep);">Apply with your existing login instead</a>.
+    </p>
+  </div>
+
+  <!-- Progress steps -->
+  <div class="fade-up flex items-center gap-2 sm:gap-3 mb-8 sm:mb-10">
+    <div class="flex items-center gap-2">
+      <span class="step-dot active">1</span>
+      <span class="text-xs font-medium hidden xs:inline sm:inline" style="color: var(--navy);">Your details</span>
+    </div>
+    <div class="flex-1 h-px bg-gray-200"></div>
+    <div class="flex items-center gap-2">
+      <span class="step-dot inactive">2</span>
+      <span class="text-xs font-medium hidden sm:inline" style="color: var(--navy-soft);">ID verification</span>
+    </div>
+    <div class="flex-1 h-px bg-gray-200"></div>
+    <div class="flex items-center gap-2">
+      <span class="step-dot inactive">3</span>
+      <span class="text-xs font-medium hidden sm:inline" style="color: var(--navy-soft);">Review</span>
+    </div>
+  </div>
+
+  <form class="space-y-5 sm:space-y-6 fade-up">
+
+    <!-- Account details -->
+    <div class="section-card p-5 sm:p-7">
+      <div class="flex items-start gap-3 mb-5">
+        <div class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0" style="background: #E8F4FA;">
+          <i class="ti ti-user text-lg" style="color: var(--navy);"></i>
+        </div>
+        <div>
+          <p class="text-sm font-semibold" style="color: var(--navy);">Account details</p>
+          <p class="text-xs mt-0.5" style="color: var(--navy-soft);">This creates your Campus Base login — you’ll use it to log in as a seller.</p>
+        </div>
+      </div>
+      <div class="space-y-4">
+        <div>
+          <label for="full-name">Full name</label>
+          <input id="full-name" class="form-input" type="text" placeholder="Your full name" autocomplete="name">
+        </div>
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label for="acct-email">Email</label>
+            <input id="acct-email" class="form-input" type="email" placeholder="name@student.ac.ug" autocomplete="email">
+          </div>
+          <div>
+            <label for="acct-phone">Phone number</label>
+            <input id="acct-phone" class="form-input" type="tel" placeholder="07XX XXX XXX" autocomplete="tel">
+          </div>
+        </div>
+        <div>
+          <label for="acct-password">Password</label>
+          <input id="acct-password" class="form-input" type="password" placeholder="Create a password" autocomplete="new-password">
+        </div>
+      </div>
+    </div>
+
+    <!-- Seller details -->
+    <div class="section-card p-5 sm:p-7">
+      <div class="flex items-start gap-3 mb-5">
+        <div class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0" style="background: #E8F4FA;">
+          <i class="ti ti-building-store text-lg" style="color: var(--navy);"></i>
+        </div>
+        <div>
+          <p class="text-sm font-semibold" style="color: var(--navy);">Seller details</p>
+          <p class="text-xs mt-0.5" style="color: var(--navy-soft);">How buyers will see you on the marketplace.</p>
+        </div>
+      </div>
+      <div class="space-y-4">
+        <div>
+          <label for="shop-name">Shop / display name</label>
+          <input id="shop-name" class="form-input" type="text" placeholder="e.g. Sarah's Corner">
+        </div>
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label for="campus">Campus / university</label>
+            <select id="campus" class="form-select">
+              <option>Makerere University</option>
+              <option>Kyambogo University</option>
+              <option>Uganda Christian University</option>
+              <option>Kampala International University</option>
+            </select>
+          </div>
+          <div>
+            <label for="category">What will you mostly sell?</label>
+            <select id="category" class="form-select">
+              <option>Textbooks &amp; stationery</option>
+              <option>Electronics &amp; gadgets</option>
+              <option>Clothing &amp; accessories</option>
+              <option>Food &amp; snacks</option>
+              <option>Other</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label for="bio">Short bio <span class="font-normal opacity-70">(optional)</span></label>
+          <textarea id="bio" class="form-textarea" rows="3" placeholder="Tell buyers a bit about what you sell"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- Identity verification -->
+    <div class="section-card p-5 sm:p-7">
+      <div class="flex items-start gap-3 mb-5">
+        <div class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0" style="background: #E8F4FA;">
+          <i class="ti ti-id text-lg" style="color: var(--navy);"></i>
+        </div>
+        <div>
+          <p class="text-sm font-semibold" style="color: var(--navy);">Identity verification</p>
+          <p class="text-xs mt-0.5" style="color: var(--navy-soft);">Required so the admin team can confirm you’re a real, enrolled student.</p>
+        </div>
+      </div>
+
+      <div class="space-y-4">
+        <div>
+          <label for="student-id">Student ID number</label>
+          <input id="student-id" class="form-input" type="text" placeholder="e.g. 2023/BSC/1234">
+        </div>
+        <div>
+          <label>Upload student ID (photo or scan)</label>
+          <input type="file" id="id-document" accept=".jpg,.jpeg,.png,.pdf" style="display: none;">
+          <div class="upload-box focus-ring" tabindex="0" role="button" aria-label="Upload student ID">
+            <div class="upload-content">
+              <div class="w-11 h-11 rounded-full mx-auto mb-3 flex items-center justify-center" style="background: #E8F4FA;">
+                <i class="ti ti-cloud-upload text-xl" style="color: var(--blue-deep);" aria-hidden="true"></i>
+              </div>
+              <p class="text-sm font-medium" style="color: var(--navy);">Click to upload, or drag a file here</p>
+              <p class="text-xs mt-1.5" style="color: var(--navy-soft);">JPG, PNG or PDF · up to 5MB</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Terms -->
+    <label class="flex items-start gap-3 text-sm cursor-pointer select-none" style="color: var(--navy-soft);">
+      <input type="checkbox" class="check-box" id="terms-check">
+      <span class="leading-relaxed">
+        I understand Campus Base deducts a <strong style="color: var(--navy);">2% commission</strong> on each successful sale, and that my account is subject to admin approval before I can list items.
+      </span>
+    </label>
+
+    <!-- Submit -->
+    <button type="submit" class="btn-primary focus-ring">
+      Submit for verification
+    </button>
+
+    <p class="text-center text-xs pt-1" style="color: var(--navy-soft);">
+      You’ll receive an email once your application has been reviewed.
+    </p>
+  </form>
+
+</main>
+
+<script>
+
+  // File input handling
+  const fileInput = document.getElementById('id-document');
+  const uploadBox = document.querySelector('.upload-box');
+  const form = document.querySelector('form');
+
+  // Click upload-box to trigger file input
+  uploadBox.addEventListener('click', () => {
+    fileInput.click();
+  });
+
+  // Keyboard support
+  uploadBox.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      fileInput.click();
+    }
+  });
+
+  // Update upload-box when file is selected
+  fileInput.addEventListener('change', () => {
+    if (fileInput.files.length > 0) {
+      const file = fileInput.files[0];
+      const filename = file.name;
+      const sizeMB = (file.size / 1024 / 1024).toFixed(2);
+
+      uploadBox.classList.add('has-file');
+      uploadBox.innerHTML = `
+        <div class="upload-content">
+          <div class="w-11 h-11 rounded-full mx-auto mb-3 flex items-center justify-center" style="background: #D1FAE5;">
+            <i class="ti ti-file-check text-xl" style="color: #059669;" aria-hidden="true"></i>
+          </div>
+          <p class="text-sm font-medium" style="color: var(--navy);">${filename}</p>
+          <p class="text-xs mt-1.5" style="color: var(--navy-soft);">${sizeMB} MB · Click to change</p>
+        </div>
+      `;
+    }
+  });
+
+  // Drag and drop support
+  uploadBox.addEventListener('dragover', (e) => {
+    e.preventDefault();
+    uploadBox.classList.add('drag-over');
+  });
+
+  uploadBox.addEventListener('dragleave', () => {
+    uploadBox.classList.remove('drag-over');
+  });
+
+  uploadBox.addEventListener('drop', (e) => {
+    e.preventDefault();
+    uploadBox.classList.remove('drag-over');
+
+    if (e.dataTransfer.files.length > 0) {
+      fileInput.files = e.dataTransfer.files;
+      fileInput.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+  });
+
+  // Form submission
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    // Collect field values
+    const fullName = document.getElementById('full-name').value;
+    const email = document.getElementById('acct-email').value;
+    const phone = document.getElementById('acct-phone').value;
+    const password = document.getElementById('acct-password').value;
+    const shopName = document.getElementById('shop-name').value;
+    const campus = document.getElementById('campus').value;
+    const category = document.getElementById('category').value;
+    const bio = document.getElementById('bio').value;
+    const studentId = document.getElementById('student-id').value;
+    const idDocument = fileInput.files[0];
+
+    // Build FormData with correct keys
+    const formData = new FormData();
+    formData.append('name', fullName);
+    formData.append('email', email);
+    formData.append('phone', phone);
+    formData.append('password', password);
+    formData.append('shop_name', shopName);
+    formData.append('campus', campus);
+    formData.append('category', category);
+    formData.append('bio', bio);
+    formData.append('student_id', studentId);
+    if (idDocument) {
+      formData.append('id_document', idDocument);
+    }
+
+    // POST to register-seller endpoint
+    try {
+      const response = await fetch('http://localhost:8000/api/auth/register-seller', {
+        method: 'POST',
+        credentials: 'include',
+        body: formData
+      });
+
+      console.log(response.status);
+      console.log(await response.json());
+    } catch (err) {
+      console.error('Request failed:', err);
+    }
+  });
+</script>
+
+</body>
+</html>

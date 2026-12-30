@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Campus Base — Complete your profile</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/dist/tabler-icons.min.css">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  :root {
+    --blue: #8ECAE6;
+    --blue-deep: #4FA9D6;
+    --navy: #023047;
+    --navy-soft: #0B4A66;
+    --gray: #E5E7EB;
+    --ink: #0B2635;
+  }
+  * { font-family: 'Inter', sans-serif; }
+  .font-display { font-family: 'Fraunces', serif; }
+  .font-mono { font-family: 'IBM Plex Mono', monospace; }
+  body {
+    background: linear-gradient(165deg, #F8FAFB 0%, #EEF4F7 45%, #F4F8FA 100%);
+    color: var(--ink);
+    min-height: 100vh;
+  }
+  .focus-ring:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
+  .form-input {
+    width: 100%;
+    border: 1px solid var(--gray);
+    border-radius: 12px;
+    padding: 11px 14px;
+    font-size: 14px;
+    color: var(--ink);
+    background: #fff;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  .form-input::placeholder { color: #9CA3AF; }
+  .form-input:focus {
+    border-color: var(--blue-deep);
+    box-shadow: 0 0 0 3px rgba(79, 169, 214, 0.18);
+  }
+  .btn-primary {
+    background: var(--navy);
+    color: white;
+    border-radius: 12px;
+    font-weight: 500;
+    font-size: 14px;
+    padding: 13px 18px;
+    width: 100%;
+    box-shadow: 0 2px 12px rgba(2, 48, 71, 0.18);
+  }
+  .section-card {
+    background: #fff;
+    border-radius: 18px;
+    border: 1px solid rgba(229, 231, 235, 0.9);
+    box-shadow: 0 2px 4px rgba(2, 48, 71, 0.03), 0 8px 24px -6px rgba(2, 48, 71, 0.08);
+  }
+</style>
+</head>
+<body class="antialiased">
+<header class="px-5 sm:px-8 py-4 border-b border-gray-200/80 bg-white/80 backdrop-blur-sm sticky top-0 z-20">
+  <a href="landing-page.html" class="focus-ring flex items-center gap-2.5 w-fit rounded-lg">
+    <img src="campus-base-logo.jpeg" alt="Campus Base — Student Hub & Marketplace" class="h-11 sm:h-14 md:h-19 w-auto object-contain" />
+    <span class="font-display text-lg font-medium" style="color: var(--navy);">Campus Base</span>
+  </a>
+</header>
+
+<main class="max-w-xl mx-auto px-4 sm:px-6 py-10">
+  <div class="section-card p-6 sm:p-8">
+    <p class="font-mono text-[11px] uppercase tracking-widest mb-2 font-medium" style="color: var(--blue-deep);">Finish setup</p>
+    <h1 class="font-display text-2xl sm:text-3xl font-medium leading-tight mb-3" style="color: var(--navy);">Complete your profile</h1>
+    <p class="text-sm leading-relaxed mb-6" style="color: var(--navy-soft);">We need a phone number for mobile money, hostel contact, and seller approvals.</p>
+
+    <form id="complete-profile-form" class="space-y-4">
+      <div>
+        <label for="phone">Phone number</label>
+        <input id="phone" class="form-input" type="tel" placeholder="07XX XXX XXX" autocomplete="tel" required>
+      </div>
+      <button type="submit" class="btn-primary focus-ring">Continue</button>
+    </form>
+  </div>
+</main>
+
+<script src="js/api.js"></script>
+<script>
+async function initCompleteProfilePage() {
+  try {
+    const user = await api('/api/auth/me', { redirectOn401: false });
+    if (!user || !user.phone_pending) {
+      const redirect = new URLSearchParams(window.location.search).get('redirect') || 'marketplace.html';
+      window.location.href = redirect;
+      return;
+    }
+  } catch {
+    const redirect = encodeURIComponent(window.location.pathname + window.location.search);
+    window.location.href = `auth.html?redirect=${redirect}`;
+    return;
+  }
+
+  document.getElementById('complete-profile-form').addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const phoneInput = document.getElementById('phone');
+    const phone = (phoneInput.value || '').trim();
+    if (!phone) {
+      phoneInput.focus();
+      return;
+    }
+
+    const submitButton = event.currentTarget.querySelector('button[type="submit"]');
+    setButtonLoading(submitButton, true, 'Saving...');
+
+    try {
+      await api('/api/auth/complete-profile', {
+        method: 'PATCH',
+        body: { phone },
+      });
+      const redirectTarget = new URLSearchParams(window.location.search).get('redirect') || 'marketplace.html';
+      window.location.href = redirectTarget;
+    } catch (error) {
+      showToast(error.message || 'Could not save your phone number', 'error');
+    } finally {
+      setButtonLoading(submitButton, false, 'Continue');
+    }
+  });
+}
+
+initCompleteProfilePage();
+</script>
+</body>
+</html>

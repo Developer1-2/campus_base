@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Campus Base — Admin panel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/dist/tabler-icons.min.css">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  :root {
+    --blue: #8ECAE6;
+    --blue-deep: #4FA9D6;
+    --navy: #023047;
+    --navy-soft: #0B4A66;
+    --gray: #E5E7EB;
+    --ink: #0B2635;
+    --green: #2A9D5C;
+    --amber: #C77F00;
+    --red: #C1443C;
+    --surface: #F8FAFB;
+  }
+
+  * { font-family: 'Inter', sans-serif; }
+  .font-display { font-family: 'Fraunces', serif; }
+  .font-mono { font-family: 'IBM Plex Mono', monospace; }
+  body { background: #F4F7F9; color: var(--ink); }
+
+  a, button { transition: all 0.18s ease; }
+
+  .focus-ring:focus-visible {
+    outline: 2px solid var(--navy);
+    outline-offset: 2px;
+  }
+
+  .badge {
+    font-size: 11px;
+    font-weight: 500;
+    padding: 3px 9px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  /* Desktop sidebar links */
+  .side-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--navy-soft);
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  .side-link:hover { background: #EEF4F8; color: var(--navy); }
+  .side-link.active {
+    background: var(--navy);
+    color: white;
+    box-shadow: 0 4px 12px -2px rgba(2, 48, 71, 0.25);
+  }
+  .side-link.active:hover { background: var(--navy); color: white; }
+
+  /* Mobile top tabs */
+  .mobile-tab {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    flex: 1;
+    min-width: 0;
+    padding: 10px 6px;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--navy-soft);
+    cursor: pointer;
+    border-radius: 10px;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  .mobile-tab i { font-size: 18px; }
+  .mobile-tab.active {
+    background: var(--navy);
+    color: white;
+  }
+  .mobile-tab:not(.active):hover {
+    background: #EEF4F8;
+    color: var(--navy);
+  }
+
+  input, textarea, select {
+    width: 100%;
+    border: 1px solid var(--gray);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 14px;
+    color: var(--ink);
+    outline: none;
+    background: #fff;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  input:focus, textarea:focus, select:focus {
+    border-color: var(--blue-deep);
+    box-shadow: 0 0 0 3px rgba(79, 169, 214, 0.18);
+  }
+  label {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--navy-soft);
+    display: block;
+    margin-bottom: 6px;
+  }
+
+  .stat-card {
+    background: #fff;
+    border: 1px solid var(--gray);
+    border-radius: 16px;
+    padding: 1.25rem 1.35rem;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px -8px rgba(2, 48, 71, 0.1);
+  }
+
+  .panel-card {
+    background: #fff;
+    border: 1px solid var(--gray);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+
+  .list-row {
+    transition: background 0.15s ease;
+  }
+  .list-row:hover {
+    background: #F8FAFB;
+  }
+
+  .users-table th {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    font-weight: 500;
+  }
+</style>
+</head>
+<body class="antialiased">
+
+<!-- Header -->
+<header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-gray-200">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-4">
+    <a href="landing-page.html" class="focus-ring flex items-center gap-2 shrink-0">
+      <img
+          src="campus-base-logo.jpeg"
+          alt="Campus Base — Student Hub & Marketplace"
+          class="h-11 sm:h-14 md:h-19 w-auto object-contain"
+        />
+      <span class="font-display text-lg font-medium hidden sm:block" style="color: var(--navy);">
+        Campus Base <span class="font-mono text-xs font-normal ml-1" style="color: var(--blue-deep);">/ admin</span>
+      </span>
+      <span class="font-display text-base font-medium sm:hidden" style="color: var(--navy);">Admin</span>
+    </a>
+
+    <button class="focus-ring flex items-center gap-2 pl-1 pr-2.5 sm:pr-3 py-1 rounded-full border border-gray-200 hover:bg-gray-50" aria-label="Account menu">
+      <span class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-medium text-white" style="background: var(--navy);"><i class="bi bi-person-fill-check"></i></span>
+      <span class="text-sm font-medium hidden sm:block" style="color: var(--navy);">Menu</span>
+    </button>
+  </div>
+
+  <!-- Mobile navigation (always visible on small screens) -->
+  <div class="md:hidden border-t border-gray-100 bg-white">
+    <div class="max-w-6xl mx-auto px-2 py-2 flex gap-1">
+      <div class="mobile-tab active" data-tab="overview" onclick="showTab('overview', this)">
+        <i class="ti ti-layout-grid" aria-hidden="true"></i>
+        <span>Overview</span>
+      </div>
+      <div class="mobile-tab" data-tab="sellers" onclick="showTab('sellers', this)">
+        <i class="ti ti-user-check" aria-hidden="true"></i>
+        <span>Sellers</span>
+      </div>
+      <div class="mobile-tab" data-tab="hostels" onclick="showTab('hostels', this)">
+        <i class="ti ti-home" aria-hidden="true"></i>
+        <span>Hostels</span>
+      </div>
+      <div class="mobile-tab" data-tab="reservations" onclick="showTab('reservations', this)">
+        <i class="ti ti-clipboard-check" aria-hidden="true"></i>
+        <span>Reservations</span>
+      </div>
+      <div class="mobile-tab" data-tab="users" onclick="showTab('users', this)">
+        <i class="ti ti-users" aria-hidden="true"></i>
+        <span>Users</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8 grid md:grid-cols-[210px_1fr] gap-6 lg:gap-8">
+
+  <!-- Desktop sidebar (hidden on mobile) -->
+  <aside class="hidden md:block space-y-1.5">
+    <div class="side-link active" data-tab="overview" onclick="showTab('overview', this)">
+      <i class="ti ti-layout-grid text-base" aria-hidden="true"></i> Overview
+    </div>
+    <div class="side-link" data-tab="sellers" onclick="showTab('sellers', this)">
+      <i class="ti ti-user-check text-base" aria-hidden="true"></i> Verify sellers
+    </div>
+    <div class="side-link" data-tab="hostels" onclick="showTab('hostels', this)">
+      <i class="ti ti-home text-base" aria-hidden="true"></i> Hostels
+    </div>
+    <div class="side-link" data-tab="reservations" onclick="showTab('reservations', this)">
+      <i class="ti ti-clipboard-check text-base" aria-hidden="true"></i> Reservations
+    </div>
+    <div class="side-link" data-tab="users" onclick="showTab('users', this)">
+      <i class="ti ti-users text-base" aria-hidden="true"></i> Users
+    </div>
+  </aside>
+
+  <main class="min-w-0">
+
+    <!-- ADMIN LOGIN -->
+    <div id="admin-login-panel" class="hidden max-w-md mx-auto mb-8">
+      <div class="panel-card p-6 sm:p-8">
+        <div class="w-11 h-11 rounded-xl flex items-center justify-center mb-4" style="background: var(--navy);">
+          <i class="ti ti-lock text-white text-lg"></i>
+        </div>
+        <h2 class="font-display text-xl font-medium mb-1.5" style="color: var(--navy);">Admin sign in</h2>
+        <p class="text-sm mb-5" style="color: var(--navy-soft);">Sign in with your admin credentials (configured server-side).</p>
+        <form id="admin-login-form" class="space-y-4">
+          <div>
+            <label for="admin-email">Email</label>
+            <input id="admin-email" type="email" placeholder="admin@example.com" autocomplete="username">
+          </div>
+          <div>
+            <label for="admin-password">Password</label>
+            <input id="admin-password" type="password" placeholder="Password" autocomplete="current-password">
+          </div>
+          <button type="submit" id="admin-login-btn" class="focus-ring w-full py-3 rounded-xl text-white font-medium text-sm hover:opacity-90 shadow-sm" style="background: var(--navy);">
+            Sign in
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- OVERVIEW -->
+    <div id="tab-overview">
+      <div class="mb-6 sm:mb-8">
+        <h1 class="font-display text-2xl sm:text-3xl font-medium" style="color: var(--navy);">Overview</h1>
+        <p class="text-sm mt-1" style="color: var(--navy-soft);">Quick snapshot of platform activity</p>
+      </div>
+
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-8">
+        <div class="stat-card">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="w-8 h-8 rounded-lg flex items-center justify-center" style="background: #FFF7E6;">
+              <i class="ti ti-user-exclamation text-sm" style="color: var(--amber);"></i>
+            </span>
+          </div>
+          <p class="text-[11px] uppercase tracking-wider font-mono mb-1" style="color: var(--navy-soft);">Pending sellers</p>
+          <p id="pending-sellers-count" class="font-display text-2xl font-medium" style="color: var(--navy);">—</p>
+        </div>
+        <div class="stat-card">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="w-8 h-8 rounded-lg flex items-center justify-center" style="background: #E6F1FB;">
+              <i class="ti ti-home text-sm" style="color: var(--navy);"></i>
+            </span>
+          </div>
+          <p class="text-[11px] uppercase tracking-wider font-mono mb-1" style="color: var(--navy-soft);">Listed hostels</p>
+          <p id="listed-hostels-count" class="font-display text-2xl font-medium" style="color: var(--navy);">—</p>
+        </div>
+        <div class="stat-card">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="w-8 h-8 rounded-lg flex items-center justify-center" style="background: #E9F6EE;">
+              <i class="ti ti-currency-dollar text-sm" style="color: var(--green);"></i>
+            </span>
+          </div>
+          <p class="text-[11px] uppercase tracking-wider font-mono mb-1" style="color: var(--navy-soft);">Commission (month)</p>
+          <p id="commission-month" class="font-display text-2xl font-medium" style="color: var(--navy);">—</p>
+        </div>
+        <div class="stat-card">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="w-8 h-8 rounded-lg flex items-center justify-center" style="background: #F3E8FF;">
+              <i class="ti ti-users text-sm" style="color: #6B2FB1;"></i>
+            </span>
+          </div>
+          <p class="text-[11px] uppercase tracking-wider font-mono mb-1" style="color: var(--navy-soft);">Active users</p>
+          <p id="active-users-count" class="font-display text-2xl font-medium" style="color: var(--navy);">—</p>
+        </div>
+      </div>
+
+      <div class="panel-card p-5 sm:p-6">
+        <p class="text-sm" style="color: var(--navy-soft);">
+          Use the navigation to verify sellers, manage hostels, or review users.
+        </p>
+      </div>
+    </div>
+
+    <!-- VERIFY SELLERS -->
+    <div id="tab-sellers" class="hidden">
+      <div class="mb-6">
+        <h1 class="font-display text-2xl sm:text-3xl font-medium" style="color: var(--navy);">Verify sellers</h1>
+        <p class="text-sm mt-1" style="color: var(--navy-soft);">Review and approve pending seller applications</p>
+      </div>
+      <div class="panel-card">
+        <div id="pending-sellers-list" class="divide-y divide-gray-100">
+          <div class="px-5 sm:px-6 py-5 text-sm" style="color: var(--navy-soft);">Loading pending sellers…</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- HOSTELS -->
+    <div id="tab-hostels" class="hidden">
+      <div class="mb-6">
+        <h1 class="font-display text-2xl sm:text-3xl font-medium" style="color: var(--navy);">Hostels</h1>
+        <p class="text-sm mt-1" style="color: var(--navy-soft);">Manage listed hostels and publish new ones</p>
+      </div>
+
+      <div class="grid lg:grid-cols-[1fr_340px] gap-5 lg:gap-6 items-start">
+        <div class="panel-card">
+          <div class="px-5 sm:px-6 pt-5 pb-3 border-b border-gray-100">
+            <p class="text-sm font-medium" style="color: var(--navy);">Listed hostels</p>
+          </div>
+          <div id="hostels-list" class="divide-y divide-gray-100">
+            <div class="px-5 sm:px-6 py-5 text-sm" style="color: var(--navy-soft);">Loading hostels…</div>
+          </div>
+        </div>
+
+        <div class="panel-card p-5 sm:p-6">
+          <p class="text-sm font-medium mb-1" style="color: var(--navy);">List a new hostel</p>
+          <p class="text-xs mb-5" style="color: var(--navy-soft);">Appears on the hostels tab once published.</p>
+          <form class="space-y-4">
+            <div>
+              <label for="h-name">Hostel name</label>
+              <input id="h-name" type="text" placeholder="e.g. Sunrise Hostel">
+            </div>
+            <div>
+              <label for="h-location">Location</label>
+              <input id="h-location" type="text" placeholder="Distance from campus">
+            </div>
+            <div>
+              <label for="h-distance">Distance from campus (km)</label>
+              <input id="h-distance" type="number" min="0" step="0.1" placeholder="e.g. 0.4">
+            </div>
+            <div>
+              <label for="h-price">Rent per semester (UGX)</label>
+              <input id="h-price" type="text" placeholder="e.g. 900,000">
+            </div>
+            <div>
+              <label for="h-desc">Description</label>
+              <textarea id="h-desc" rows="3" placeholder="Rooms, amenities, survey notes..."></textarea>
+            </div>
+            <div>
+              <label for="h-amenities">Amenities (comma-separated)</label>
+              <input id="h-amenities" type="text" placeholder="Wi-Fi, laundry, security">
+            </div>
+            <div>
+              <label for="h-total-rooms">Total rooms</label>
+              <input id="h-total-rooms" type="number" min="1" step="1" placeholder="e.g. 30">
+            </div>
+            <div>
+              <label for="h-contact-phone">Contact phone (optional)</label>
+              <input id="h-contact-phone" type="tel" placeholder="Defaults to your own phone if left blank">
+            </div>
+            <div>
+              <label for="h-images">Hostel images (up to 6, JPG/PNG/WebP)</label>
+              <input id="h-images" type="file" accept="image/jpeg,image/png,image/webp" multiple>
+              <div id="h-image-preview" class="mt-2 flex flex-wrap gap-2"></div>
+            </div>
+            <div>
+              <label for="h-video">Video (optional, MP4/WebM)</label>
+              <input id="h-video" type="file" accept="video/mp4,video/webm">
+              <div id="h-video-name" class="mt-1 text-xs" style="color: var(--navy-soft);">No video selected</div>
+            </div>
+            <div class="flex items-center gap-2.5 pt-1">
+              <input type="checkbox" id="h-survey" class="w-4 h-4 rounded" style="width:16px; accent-color: var(--navy);">
+              <label for="h-survey" class="!mb-0 text-sm">Survey completed &amp; verified</label>
+            </div>
+            <p id="hostel-form-error" class="hidden text-xs" style="color: #B42318;"></p>
+            <button id="hostel-submit" type="submit" disabled class="focus-ring w-full py-3 rounded-xl text-white font-medium text-sm opacity-50 shadow-sm" style="background: var(--navy);">
+              Publish to product page
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- RESERVATIONS -->
+    <div id="tab-reservations" class="hidden">
+      <div class="mb-6">
+        <h1 class="font-display text-2xl sm:text-3xl font-medium" style="color: var(--navy);">Reservations</h1>
+        <p class="text-sm mt-1" style="color: var(--navy-soft);">Student booking activity and room status</p>
+      </div>
+
+      <div class="panel-card overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="min-w-full text-left text-sm users-table">
+            <thead style="background: #F8FAFC;">
+              <tr>
+                <th class="px-5 sm:px-6 py-3.5" style="color: var(--navy-soft);">Student</th>
+                <th class="px-5 sm:px-6 py-3.5" style="color: var(--navy-soft);">Hostel</th>
+                <th class="px-5 sm:px-6 py-3.5" style="color: var(--navy-soft);">Date</th>
+                <th class="px-5 sm:px-6 py-3.5" style="color: var(--navy-soft);">Status</th>
+                <th class="px-5 sm:px-6 py-3.5 text-right" style="color: var(--navy-soft);">Action</th>
+              </tr>
+            </thead>
+            <tbody id="reservations-table-body">
+              <tr>
+                <td colspan="5" class="px-5 sm:px-6 py-5 text-sm" style="color: var(--navy-soft);">Loading reservations…</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- USERS -->
+    <div id="tab-users" class="hidden">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+        <div>
+          <h1 class="font-display text-2xl sm:text-3xl font-medium" style="color: var(--navy);">Users</h1>
+          <p class="text-sm mt-1" style="color: var(--navy-soft);">All registered accounts</p>
+        </div>
+        <div class="w-full sm:w-64">
+          <input id="users-search" type="search" placeholder="Search users…" aria-label="Search users">
+        </div>
+      </div>
+
+      <div class="panel-card overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="min-w-full text-left text-sm users-table">
+            <thead style="background: #F8FAFC;">
+              <tr>
+                <th class="px-5 sm:px-6 py-3.5" style="color: var(--navy-soft);">Name</th>
+                <th class="px-5 sm:px-6 py-3.5" style="color: var(--navy-soft);">Email</th>
+                <th class="px-5 sm:px-6 py-3.5" style="color: var(--navy-soft);">Phone</th>
+                <th class="px-5 sm:px-6 py-3.5" style="color: var(--navy-soft);">Role</th>
+                <th class="px-5 sm:px-6 py-3.5" style="color: var(--navy-soft);">Seller status</th>
+                <th class="px-5 sm:px-6 py-3.5" style="color: var(--navy-soft);">Wallet</th>
+                <th class="px-5 sm:px-6 py-3.5" style="color: var(--navy-soft);">Joined</th>
+              </tr>
+            </thead>
+            <tbody id="users-table-body">
+              <tr>
+                <td colspan="7" class="px-5 sm:px-6 py-5 text-sm" style="color: var(--navy-soft);">Loading users…</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script>
+function showTab(tab, el) {
+  // Show / hide content panels
+  ['overview','sellers','hostels','reservations','users'].forEach(t => {
+    document.getElementById('tab-' + t).classList.toggle('hidden', t !== tab);
+  });
+
+  // Sync active state on BOTH mobile tabs and desktop sidebar
+  document.querySelectorAll('.side-link, .mobile-tab').forEach(l => {
+    l.classList.toggle('active', l.dataset.tab === tab);
+  });
+
+  if (tab === 'hostels') loadHostels();
+  if (tab === 'reservations') loadReservations();
+  if (tab === 'users') loadUsers();
+}
+</script>
+<script src="js/api.js"></script>
+<script>
+function formatUserBadge(label, tone = 'default') {
+  const styles = {
+    buyer: 'background: #E6F1FB; color: var(--navy);',
+    seller: 'background: #E9F6EE; color: var(--green);',
+    admin: 'background: #F3E8FF; color: #6B2FB1;',
+    pending: 'background: #FFF7E6; color: var(--amber);',
+    approved: 'background: #E9F6EE; color: var(--green);',
+    rejected: 'background: #FDECEC; color: #B42318;',
+    default: 'background: #EEF2F7; color: var(--navy-soft);',
+  };
+  return `<span class="badge" style="${styles[tone] || styles.default}">${escapeHtml(label || '—')}</span>`;
+}
+
+function renderUserRow(user) {
+  const name = escapeHtml(user.name || 'Unnamed');
+  const email = escapeHtml(user.email || '—');
+  const phone = escapeHtml(user.phone || '—');
+  const role = String(user.role || 'buyer');
+  const sellerStatus = user.seller_status || null;
+  const wallet = Number(user.wallet_balance ?? 0);
+  const joined = user.created_at ? new Date(user.created_at).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }) : '—';
+  const shopText = user.shop_name || user.campus ? `${escapeHtml(user.shop_name || 'Campus seller')} · ${escapeHtml(user.campus || 'Campus not set')}` : '';
+
+  const roleBadge = formatUserBadge(role.charAt(0).toUpperCase() + role.slice(1), role);
+  const statusBadge = sellerStatus ? formatUserBadge(sellerStatus.charAt(0).toUpperCase() + sellerStatus.slice(1), sellerStatus) : formatUserBadge('—', 'default');
+
+  return `
+    <tr class="list-row border-t border-gray-100">
+      <td class="px-5 sm:px-6 py-4 align-top">
+        <div class="font-medium" style="color: var(--ink);">${name}</div>
+        ${shopText ? `<div class="text-xs mt-1" style="color: var(--navy-soft);">${shopText}</div>` : ''}
+      </td>
+      <td class="px-5 sm:px-6 py-4 align-top" style="color: var(--navy-soft);">${email}</td>
+      <td class="px-5 sm:px-6 py-4 align-top" style="color: var(--navy-soft);">${phone}</td>
+      <td class="px-5 sm:px-6 py-4 align-top">${roleBadge}</td>
+      <td class="px-5 sm:px-6 py-4 align-top">${role === 'seller' ? statusBadge : formatUserBadge('—', 'default')}</td>
+      <td class="px-5 sm:px-6 py-4 align-top font-medium" style="color: var(--navy);">${Number.isFinite(wallet) ? `UGX ${wallet.toLocaleString('en-US')}` : 'UGX 0'}</td>
+      <td class="px-5 sm:px-6 py-4 align-top" style="color: var(--navy-soft);">${joined}</td>
+    </tr>
+  `;
+}
+
+async function loadUsers() {
+  const tbody = document.getElementById('users-table-body');
+  const searchInput = document.getElementById('users-search');
+  if (!tbody) return;
+
+  const params = new URLSearchParams(window.location.search);
+  const q = (params.get('q') || '').trim();
+  if (searchInput && searchInput.value !== q) {
+    searchInput.value = q;
+  }
+
+  tbody.innerHTML = '<tr><td colspan="7" class="px-5 sm:px-6 py-5 text-sm" style="color: var(--navy-soft);">Loading users…</td></tr>';
+
+  try {
+    const users = await api(`/api/admin/users${q ? `?q=${encodeURIComponent(q)}` : ''}`);
+    if (!Array.isArray(users) || users.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="7" class="px-5 sm:px-6 py-5 text-sm" style="color: var(--navy-soft);">No users match your search.</td></tr>';
+      return;
+    }
+    tbody.innerHTML = users.map(renderUserRow).join('');
+  } catch (err) {
+    tbody.innerHTML = `<tr><td colspan="7" class="px-5 sm:px-6 py-5 text-sm" style="color: #B42318;">Failed to load users: ${escapeHtml(err.message || String(err))}</td></tr>`;
+  }
+}
+
+const usersSearchInput = document.getElementById('users-search');
+if (usersSearchInput) {
+  const updateUsersQuery = () => {
+    const params = new URLSearchParams(window.location.search);
+    const value = usersSearchInput.value.trim();
+    if (value) params.set('q', value); else params.delete('q');
+    const nextUrl = `${window.location.pathname}${params.toString() ? `?${params.toString()}` : ''}`;
+    window.history.replaceState({}, '', nextUrl);
+    loadUsers();
+  };
+
+  let usersSearchTimer;
+  usersSearchInput.addEventListener('input', () => {
+    clearTimeout(usersSearchTimer);
+    usersSearchTimer = setTimeout(updateUsersQuery, 250);
+  });
+
+  const initialQ = new URLSearchParams(window.location.search).get('q') || '';
+  usersSearchInput.value = initialQ;
+}
+
+function renderHostelRow(hostel) {
+  const location = escapeHtml(hostel.location || 'Location not provided');
+  const distance = hostel.distance_km == null ? 'Distance not provided' : `${hostel.distance_km}km from campus`;
+  const firstImage = Array.isArray(hostel.image_urls) && hostel.image_urls.length ? `${API_BASE}${hostel.image_urls[0]}` : null;
+  const status = hostel.listed
+    ? '<span class="badge" style="background: #E9F6EE; color: var(--green);">Live</span>'
+    : '<span class="badge" style="background: #FDF3E7; color: var(--amber);">Pending survey</span>';
+  const mediaBlock = firstImage
+    ? `<img src="${firstImage}" alt="${escapeHtml(hostel.name)}" class="w-11 h-11 rounded-xl object-cover shrink-0 border border-gray-200" />`
+    : `<div class="w-11 h-11 rounded-xl flex items-center justify-center shrink-0" style="background: #E6F1FB;"><i class="ti ti-building text-lg" style="color: var(--navy);" aria-hidden="true"></i></div>`;
+  return `
+    <div class="list-row flex items-center gap-3 sm:gap-4 px-5 sm:px-6 py-4">
+      ${mediaBlock}
+      <div class="flex-1 min-w-0">
+        <p class="text-sm font-medium truncate" style="color: var(--ink);">${escapeHtml(hostel.name)}</p>
+        <p class="text-xs mt-0.5 truncate" style="color: var(--navy-soft);">${location} · ${distance}</p>
+      </div>
+      ${status}
+    </div>`;
+}
+
+async function loadHostels() {
+  const list = document.getElementById('hostels-list');
+  if (!list) return;
+  list.innerHTML = '<div class="px-5 sm:px-6 py-5 text-sm" style="color: var(--navy-soft);">Loading hostels…</div>';
+  try {
+    const hostels = await api('/api/hostels/admin/all');
+    list.innerHTML = Array.isArray(hostels) && hostels.length
+      ? hostels.map(renderHostelRow).join('')
+      : '<div class="px-5 sm:px-6 py-5 text-sm" style="color: var(--navy-soft);">No hostels found.</div>';
+  } catch (err) {
+    list.innerHTML = `<div class="px-5 sm:px-6 py-5 text-sm" style="color: #B42318;">Failed to load hostels: ${escapeHtml(err.message || String(err))}</div>`;
+  }
+}
+
+async function loadAdminOverview() {
+  try {
+    const data = await api('/api/admin/overview');
+    if (!data) return;
+    document.getElementById('pending-sellers-count').textContent = String(data.pending_sellers ?? '—');
+    document.getElementById('listed-hostels-count').textContent = String(data.listed_hostels ?? '—');
+    document.getElementById('commission-month').textContent = String(data.commission_this_month ?? '—');
+    document.getElementById('active-users-count').textContent = String(data.active_users ?? '—');
+  } catch (err) {
+    console.error('Failed to load admin overview', err);
+  }
+}
+
+function renderReservationStatusBadge(status) {
+  const normalized = String(status || '').toLowerCase();
+  const palette = {
+    confirmed: 'background: #E6F1FB; color: var(--navy);',
+    completed: 'background: #E9F6EE; color: var(--green);',
+    cancelled: 'background: #F3F4F6; color: #4B5563;',
+  };
+  const label = normalized.charAt(0).toUpperCase() + normalized.slice(1);
+  return `<span class="badge" style="${palette[normalized] || 'background: #EEF2F7; color: var(--navy-soft);'}">${escapeHtml(label || '—')}</span>`;
+}
+
+function renderReservationRow(reservation) {
+  const student = escapeHtml(reservation.student_name || '—');
+  const phone = escapeHtml(reservation.student_phone || '—');
+  const hostel = escapeHtml(reservation.hostel_name || '—');
+  const date = reservation.reservation_date ? new Date(reservation.reservation_date).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }) : '—';
+  const status = String(reservation.status || '').toLowerCase();
+  const actions = status === 'confirmed'
+    ? `
+      <div class="flex justify-end gap-2">
+        <button data-action="complete" data-id="${reservation.id}" class="focus-ring text-xs font-medium px-2.5 py-1.5 rounded-lg text-white hover:opacity-90" style="background: var(--green);">Mark completed</button>
+        <button data-action="cancel" data-id="${reservation.id}" class="focus-ring text-xs font-medium px-2.5 py-1.5 rounded-lg border border-gray-200 hover:bg-gray-50" style="color: var(--navy);">Cancel</button>
+      </div>
+    `
+    : '<div class="flex justify-end"><span class="text-xs" style="color: var(--navy-soft);">—</span></div>';
+
+  return `
+    <tr class="list-row border-t border-gray-100">
+      <td class="px-5 sm:px-6 py-4 align-top">
+        <div class="font-medium" style="color: var(--ink);">${student}</div>
+        <div class="text-xs mt-1" style="color: var(--navy-soft);">${phone}</div>
+      </td>
+      <td class="px-5 sm:px-6 py-4 align-top" style="color: var(--navy-soft);">${hostel}</td>
+      <td class="px-5 sm:px-6 py-4 align-top" style="color: var(--navy-soft);">${date}</td>
+      <td class="px-5 sm:px-6 py-4 align-top">${renderReservationStatusBadge(status)}</td>
+      <td class="px-5 sm:px-6 py-4 align-top">${actions}</td>
+    </tr>
+  `;
+}
+
+async function loadReservations() {
+  const tbody = document.getElementById('reservations-table-body');
+  if (!tbody) return;
+
+  tbody.innerHTML = '<tr><td colspan="5" class="px-5 sm:px-6 py-5 text-sm" style="color: var(--navy-soft);">Loading reservations…</td></tr>';
+
+  try {
+    const reservations = await api('/api/admin/reservations');
+    if (!Array.isArray(reservations) || reservations.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="5" class="px-5 sm:px-6 py-5 text-sm" style="color: var(--navy-soft);">No reservations yet.</td></tr>';
+      return;
+    }
+    tbody.innerHTML = reservations.map(renderReservationRow).join('');
+    tbody.querySelectorAll('[data-action]').forEach((button) => {
+      button.addEventListener('click', async () => {
+        const action = button.dataset.action;
+        const id = button.dataset.id;
+        if (!id) return;
+        const endpoint = action === 'complete' ? `/api/admin/reservations/${encodeURIComponent(id)}/complete` : `/api/admin/reservations/${encodeURIComponent(id)}/cancel`;
+        try {
+          await api(endpoint, { method: 'PATCH' });
+          showToast(action === 'complete' ? 'Reservation marked completed' : 'Reservation cancelled and room reopened');
+          await loadReservations();
+        } catch (err) {
+          showToast(err.message || 'Action failed', 'error');
+        }
+      });
+    });
+  } catch (err) {
+    tbody.innerHTML = `<tr><td colspan="5" class="px-5 sm:px-6 py-5 text-sm" style="color: #B42318;">Failed to load reservations: ${escapeHtml(err.message || String(err))}</td></tr>`;
+  }
+}
+
+const hostelForm = document.querySelector('#tab-hostels form');
+const hostelSurvey = document.getElementById('h-survey');
+const hostelSubmit = document.getElementById('hostel-submit');
+const hostelFormError = document.getElementById('hostel-form-error');
+const hostelImageInput = document.getElementById('h-images');
+const hostelImagePreview = document.getElementById('h-image-preview');
+const hostelVideoInput = document.getElementById('h-video');
+const hostelVideoName = document.getElementById('h-video-name');
+const MAX_HOSTEL_IMAGES = 6;
+const MAX_HOSTEL_IMAGE_SIZE = 5 * 1024 * 1024;
+const MAX_HOSTEL_VIDEO_SIZE = 50 * 1024 * 1024;
+const HOSTEL_ALLOWED_IMAGE_TYPES = new Set(['image/jpeg', 'image/png', 'image/webp']);
+const HOSTEL_ALLOWED_VIDEO_TYPES = new Set(['video/mp4', 'video/webm']);
+let hostelSelectedImages = [];
+let hostelSelectedVideo = null;
+
+function setHostelFormError(message) {
+  if (!hostelFormError) return;
+  if (!message) {
+    hostelFormError.textContent = '';
+    hostelFormError.classList.add('hidden');
+    return;
+  }
+  hostelFormError.textContent = message;
+  hostelFormError.classList.remove('hidden');
+}
+
+function resetHostelMediaState() {
+  hostelSelectedImages = [];
+  hostelSelectedVideo = null;
+  if (hostelImageInput) hostelImageInput.value = '';
+  if (hostelVideoInput) hostelVideoInput.value = '';
+  if (hostelImagePreview) hostelImagePreview.innerHTML = '';
+  if (hostelVideoName) hostelVideoName.textContent = 'No video selected';
+}
+
+function renderHostelMediaPreview() {
+  if (!hostelImagePreview) return;
+  hostelImagePreview.innerHTML = hostelSelectedImages.map(({ id, file, url }) => `
+    <div class="relative w-16 h-16 rounded-xl overflow-hidden border border-gray-200 bg-gray-50">
+      <img src="${url}" alt="${escapeHtml(file.name)}" class="w-full h-full object-cover">
+      <button type="button" data-remove-image="${id}" class="absolute top-1 right-1 bg-black/70 text-white rounded-full w-5 h-5 flex items-center justify-center text-[10px] leading-none">×</button>
+    </div>
+  `).join('');
+
+  hostelImagePreview.querySelectorAll('[data-remove-image]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const id = button.dataset.removeImage;
+      hostelSelectedImages = hostelSelectedImages.filter((entry) => entry.id !== id);
+      if (hostelSelectedImages.length === 0) {
+        hostelImagePreview.innerHTML = '';
+      } else {
+        renderHostelMediaPreview();
+      }
+      setHostelFormError('');
+    });
+  });
+}
+
+function updateHostelVideoName() {
+  if (!hostelVideoName) return;
+  hostelVideoName.textContent = hostelSelectedVideo ? hostelSelectedVideo.file.name : 'No video selected';
+}
+
+function validateHostelSelectedFile(file, kind) {
+  const allowedTypes = kind === 'image' ? HOSTEL_ALLOWED_IMAGE_TYPES : HOSTEL_ALLOWED_VIDEO_TYPES;
+  const maxSize = kind === 'image' ? MAX_HOSTEL_IMAGE_SIZE : MAX_HOSTEL_VIDEO_SIZE;
+
+  if (!allowedTypes.has(file.type)) {
+    return kind === 'image'
+      ? `Unsupported image type for ${file.name}. Only JPG, PNG, and WebP are allowed.`
+      : `Unsupported video type for ${file.name}. Only MP4 and WebM are allowed.`;
+  }
+
+  if (file.size > maxSize) {
+    return kind === 'image'
+      ? `Image file too large: ${file.name}. Maximum size is 5MB.`
+      : `Video file too large: ${file.name}. Maximum size is 50MB.`;
+  }
+
+  return null;
+}
+
+function handleHostelImagesSelection(event) {
+  const files = Array.from(event.target.files || []);
+  if (!files.length) return;
+
+  const retained = [];
+  let invalidMessage = '';
+
+  for (const file of files) {
+    const validationError = validateHostelSelectedFile(file, 'image');
+    if (validationError) {
+      invalidMessage = validationError;
+      continue;
+    }
+
+    const duplicate = hostelSelectedImages.some((entry) =>
+      entry.file.name === file.name && entry.file.size === file.size && entry.file.lastModified === file.lastModified
+    );
+    if (!duplicate) {
+      retained.push({
+        id: `${file.name}-${file.size}-${file.lastModified}-${Math.random().toString(16).slice(2)}`,
+        file,
+        url: URL.createObjectURL(file),
+      });
+    }
+  }
+
+  if (retained.length) {
+    hostelSelectedImages = [...hostelSelectedImages, ...retained].slice(0, MAX_HOSTEL_IMAGES);
+  }
+
+  if (hostelSelectedImages.length > MAX_HOSTEL_IMAGES) {
+    const overflow = hostelSelectedImages.length - MAX_HOSTEL_IMAGES;
+    hostelSelectedImages = hostelSelectedImages.slice(0, MAX_HOSTEL_IMAGES);
+    invalidMessage = invalidMessage || `You can upload up to 6 images only. ${overflow} extra image(s) were ignored.`;
+  }
+
+  if (invalidMessage) {
+    setHostelFormError(invalidMessage);
+  } else {
+    setHostelFormError('');
+  }
+
+  renderHostelMediaPreview();
+  event.target.value = '';
+}
+
+function handleHostelVideoSelection(event) {
+  const file = event.target.files && event.target.files[0];
+  if (!file) {
+    hostelSelectedVideo = null;
+    updateHostelVideoName();
+    setHostelFormError('');
+    return;
+  }
+
+  const validationError = validateHostelSelectedFile(file, 'video');
+  if (validationError) {
+    hostelSelectedVideo = null;
+    event.target.value = '';
+    updateHostelVideoName();
+    setHostelFormError(validationError);
+    return;
+  }
+
+  hostelSelectedVideo = { file };
+  updateHostelVideoName();
+  setHostelFormError('');
+}
+
+hostelImageInput?.addEventListener('change', handleHostelImagesSelection);
+hostelVideoInput?.addEventListener('change', handleHostelVideoSelection);
+
+hostelSurvey?.addEventListener('change', () => {
+  hostelSubmit.disabled = !hostelSurvey.checked;
+  hostelSubmit.classList.toggle('opacity-50', !hostelSurvey.checked);
+});
+
+hostelForm?.addEventListener('submit', async (event) => {
+  event.preventDefault();
+  if (!hostelSurvey.checked) return;
+  setHostelFormError('');
+  setButtonLoading(hostelSubmit, true, 'Publishing...');
+  try {
+    if (hostelSelectedImages.length > MAX_HOSTEL_IMAGES) {
+      throw new Error(`You can upload up to 6 images only.`);
+    }
+
+    const amenities = document.getElementById('h-amenities').value
+      .split(',').map(item => item.trim()).filter(Boolean);
+
+    const totalRooms = Number(document.getElementById('h-total-rooms').value);
+    const contactPhone = document.getElementById('h-contact-phone').value.trim();
+    if (!Number.isFinite(totalRooms) || totalRooms <= 0) {
+      throw new Error('Total rooms is required and must be greater than 0.');
+    }
+
+    const formData = new FormData();
+    formData.append('name', document.getElementById('h-name').value.trim());
+    formData.append('location', document.getElementById('h-location').value.trim() || '');
+    formData.append('distance_km', document.getElementById('h-distance').value || '');
+    formData.append('rent_per_semester', String(Number(document.getElementById('h-price').value.replace(/,/g, '')) || 0));
+    formData.append('description', document.getElementById('h-desc').value.trim() || '');
+    formData.append('amenities', amenities.length ? amenities.join(',') : '');
+    formData.append('total_rooms', String(totalRooms));
+    formData.append('contact_phone', contactPhone || '');
+    formData.append('surveyed', 'true');
+
+    hostelSelectedImages.forEach(({ file }) => {
+      formData.append('images', file);
+    });
+
+    if (hostelSelectedVideo) {
+      formData.append('video', hostelSelectedVideo.file);
+    }
+
+    const hostel = await api('/api/hostels', {
+      method: 'POST',
+      body: formData,
+      isForm: true,
+    });
+
+    const list = document.getElementById('hostels-list');
+    const empty = list.querySelector('.text-sm')?.textContent === 'No hostels found.';
+    if (empty) list.innerHTML = '';
+    list.insertAdjacentHTML('afterbegin', renderHostelRow(hostel));
+    hostelForm.reset();
+    resetHostelMediaState();
+    hostelSubmit.disabled = true;
+    hostelSubmit.classList.add('opacity-50');
+    showToast('Hostel published');
+  } catch (err) {
+    setHostelFormError(err.message || 'Failed to publish hostel.');
+  } finally {
+    setButtonLoading(hostelSubmit, false);
+  }
+});
+
+async function patchSellerDecision(sellerId, decision, btn) {
+  if (!confirm(`Mark seller as ${decision}?`)) return;
+  try {
+    setButtonLoading(btn, true, decision === 'approved' ? 'Approving...' : 'Rejecting...');
+    await api(`/api/admin/sellers/${encodeURIComponent(sellerId)}/decision`, { method: 'PATCH', body: { decision } });
+    showToast('Decision recorded');
+    await loadPendingSellers();
+    await loadAdminOverview();
+  } catch (err) {
+    showToast(err.message || 'Action failed', 'error');
+  } finally {
+    setButtonLoading(btn, false);
+  }
+}
+
+function renderSellerRow(s) {
+  const name = escapeHtml(s.name || s.email || 'Unnamed');
+  const shop = escapeHtml(s.shop_name || '-');
+  const campus = escapeHtml(s.campus || '-');
+  const studentId = escapeHtml(s.student_id || '-');
+  return `
+    <div class="list-row flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4 px-5 sm:px-6 py-4" data-id="${s.id}">
+      <div class="flex items-center gap-3 flex-1 min-w-0">
+        <span class="w-10 h-10 rounded-full flex items-center justify-center text-sm font-medium text-white shrink-0" style="background: var(--navy);">${(s.name||'U').charAt(0).toUpperCase()}</span>
+        <div class="min-w-0">
+          <p class="text-sm font-medium truncate" style="color: var(--ink);">${name} <span class="text-xs font-normal" style="color:var(--navy-soft)">(${escapeHtml(s.email)})</span></p>
+          <p class="text-xs mt-0.5 truncate" style="color: var(--navy-soft);">${shop} · ${campus} · ID: ${studentId}</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 shrink-0 pl-13 sm:pl-0">
+        <button data-action="view-id" class="focus-ring text-xs font-medium px-3 py-1.5 rounded-lg border border-gray-200 hover:bg-gray-50" style="color: var(--navy);">View ID</button>
+        <button data-action="approve" class="focus-ring text-xs font-medium px-3 py-1.5 rounded-lg text-white hover:opacity-90" style="background: var(--green);">Approve</button>
+        <button data-action="reject" class="focus-ring text-xs font-medium px-3 py-1.5 rounded-lg border border-gray-200 hover:bg-gray-50" style="color: var(--navy);">Reject</button>
+      </div>
+    </div>`;
+}
+
+function escapeHtml(s) { return String(s || '').replace(/[&<>"]+/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c] || c)); }
+
+async function loadPendingSellers() {
+  const container = document.getElementById('pending-sellers-list');
+  if (!container) return;
+  container.innerHTML = '<div class="px-5 sm:px-6 py-5 text-sm" style="color: var(--navy-soft);">Loading pending sellers…</div>';
+  try {
+    const sellers = await api('/api/admin/sellers/pending');
+    if (!Array.isArray(sellers) || sellers.length === 0) {
+      container.innerHTML = '<div class="px-5 sm:px-6 py-5 text-sm" style="color: var(--navy-soft);">No pending sellers.</div>';
+      return;
+    }
+    container.innerHTML = sellers.map(renderSellerRow).join('');
+    container.querySelectorAll('[data-action]').forEach(btn => {
+      btn.addEventListener('click', (ev) => {
+        const action = ev.currentTarget.dataset.action;
+        const row = ev.currentTarget.closest('[data-id]');
+        const id = row && row.dataset.id;
+        if (!id) return;
+        const seller = sellers.find((item) => String(item.id) === String(id));
+        if (action === 'view-id') {
+          if (seller?.id_document_url) window.open(`${API_BASE}${seller.id_document_url}`, '_blank', 'noopener');
+        } else if (action === 'approve') patchSellerDecision(id, 'approved', ev.currentTarget);
+        else if (action === 'reject') patchSellerDecision(id, 'rejected', ev.currentTarget);
+      });
+    });
+  } catch (err) {
+    container.innerHTML = `<div class="px-5 sm:px-6 py-5 text-sm" style="color: var(--navy-soft);">Failed to load pending sellers: ${escapeHtml(err.message || String(err))}</div>`;
+  }
+}
+
+async function initAdminPanel() {
+  try {
+    const me = await apiNoRedirect('/api/auth/me');
+    const user = me.user || me;
+    if (!user || user.role !== 'admin') {
+      document.getElementById('admin-login-panel').classList.remove('hidden');
+      document.getElementById('tab-overview').classList.add('hidden');
+      document.getElementById('tab-sellers').classList.add('hidden');
+      document.getElementById('tab-hostels').classList.add('hidden');
+      document.getElementById('tab-users').classList.add('hidden');
+      return;
+    }
+    await loadAdminOverview();
+    await loadPendingSellers();
+    await loadReservations();
+    await loadUsers();
+  } catch (err) {
+    document.getElementById('admin-login-panel').classList.remove('hidden');
+    document.getElementById('tab-overview').classList.add('hidden');
+    document.getElementById('tab-sellers').classList.add('hidden');
+    document.getElementById('tab-hostels').classList.add('hidden');
+    document.getElementById('tab-users').classList.add('hidden');
+  }
+}
+
+initAdminPanel();
+
+document.getElementById('admin-login-form')?.addEventListener('submit', async (ev) => {
+  ev.preventDefault();
+  const email = document.getElementById('admin-email').value.trim();
+  const password = document.getElementById('admin-password').value;
+  const btn = document.getElementById('admin-login-btn');
+  clearInlineBanner(document.getElementById('admin-login-form'));
+  if (!email || !password) {
+    showInlineBanner(document.getElementById('admin-login-form'), 'Email and password are required', 'error');
+    return;
+  }
+  setButtonLoading(btn, true, 'Signing in...');
+  try {
+    const data = await apiNoRedirect('/api/admin/login', { method: 'POST', body: { email, password } });
+    document.getElementById('admin-login-panel').classList.add('hidden');
+    document.getElementById('tab-overview').classList.remove('hidden');
+    await loadAdminOverview();
+    await loadPendingSellers();
+    await loadReservations();
+  } catch (err) {
+    showInlineBanner(document.getElementById('admin-login-form'), err.message || 'Sign-in failed', 'error');
+  } finally {
+    setButtonLoading(btn, false);
+  }
+});
+</script>
+</body>
+</html>

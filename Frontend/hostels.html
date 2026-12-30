@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Campusly — Hostels</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/dist/tabler-icons.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  :root { --blue: #8ECAE6; --blue-deep: #4FA9D6; --navy: #023047; --navy-soft: #0B4A66; --gray: #E0E0E0; --ink: #0B2635; --green: #2A9D5C; }
+  * { font-family: 'Inter', sans-serif; }
+  .font-display { font-family: 'Fraunces', serif; }
+  .font-mono { font-family: 'IBM Plex Mono', monospace; }
+  body { background: #FAFCFD; color: var(--ink); }
+  a, button { transition: all 0.15s ease; }
+  .focus-ring:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
+  .filter-link { display:flex; align-items:center; justify-content:space-between; padding:7px 10px; border-radius: 8px; font-size: 13px; color: var(--navy-soft); cursor: pointer; }
+  .filter-link.active { background: var(--navy); color: white; }
+  .card { border: 1px solid var(--gray); border-radius: 14px; overflow: hidden; background: white; }
+  .card:hover { border-color: var(--blue-deep); }
+  input, select { border: 1px solid var(--gray); border-radius: 10px; padding: 8px 12px; font-size: 13px; color: var(--ink); outline: none; background: white; }
+  input:focus, select:focus { border-color: var(--navy); }
+  .amenity-tag { font-size: 11px; color: var(--navy-soft); display:flex; align-items:center; gap:4px; }
+</style>
+</head>
+<body class="antialiased">
+
+<header class="sticky top-0 z-30 bg-white/90 backdrop-blur border-b" style="border-color: var(--gray);">
+  <div class="max-w-6xl mx-auto px-6 py-3 flex items-center justify-between gap-6">
+    <a href="landing-page.html" class="focus-ring flex items-center gap-2 shrink-0">
+        <img
+          src="campus-base-logo.jpeg"
+          alt="Campus Base — Student Hub & Marketplace"
+          class="h-11 sm:h-14 md:h-19 w-auto object-contain"
+        />
+      <span class="font-display text-lg font-medium hidden sm:block" style="color: var(--navy);">Campuse Base</span>
+    </a>
+    <div class="flex items-center gap-2 rounded-xl border px-3 py-1.5 flex-1 max-w-md" style="border-color: var(--gray);">
+      <i class="ti ti-search text-base" style="color: var(--navy-soft);" aria-hidden="true"></i>
+      <input type="text" placeholder="Search hostels by name or location..." class="focus-ring flex-1 text-sm outline-none border-none bg-transparent p-0" style="color: var(--ink);">
+    </div>
+    <div class="flex items-center gap-3 shrink-0">
+      <a href="cart.html" class="focus-ring relative w-9 h-9 rounded-lg flex items-center justify-center border" style="border-color: var(--gray); color: var(--navy);" aria-label="View cart">
+        <i class="bi bi-cart4"></i>
+        <span class="cart-badge">2</span>
+      </a>
+      <button class="focus-ring flex items-center gap-2 pl-1 pr-3 py-1 rounded-full" style="border: 1px solid var(--gray);" aria-label="Account menu">
+        <span class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-medium text-white" style="background: var(--navy);"><i class="bi bi-person-fill-check"></i></span>
+        <span class="text-sm font-medium hidden sm:block" style="color: var(--navy);">Menu</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="max-w-6xl mx-auto px-6 py-8">
+
+  <div class="flex items-center justify-between mb-6 flex-wrap gap-3">
+    <div>
+      <h1 class="font-display text-2xl md:text-3xl font-medium" style="color: var(--navy);">Hostels</h1>
+      <p class="text-sm flex items-center gap-1.5" style="color: var(--navy-soft);">
+        <i class="ti ti-shield-check text-sm" style="color: var(--green);" aria-hidden="true"></i>
+        9 hostels, every one personally surveyed by Campusly
+      </p>
+    </div>
+    <select id="sort-select" class="text-sm">
+      <option value="nearest">Sort: Nearest to campus</option>
+      <option value="price_asc">Price: Low to high</option>
+      <option value="price_desc">Price: High to low</option>
+    </select>
+  </div>
+
+  <div class="grid md:grid-cols-[200px_1fr] gap-8 items-start">
+
+    <aside class="space-y-6">
+      <div>
+        <p class="text-xs uppercase tracking-widest font-mono mb-3" style="color: var(--navy-soft);">Distance from campus</p>
+        <div id="distance-filters" class="space-y-1">
+          <div class="filter-link active" data-max-distance="">Any distance</div>
+          <div class="filter-link" data-max-distance="0.5">Under 0.5 km</div>
+          <div class="filter-link" data-max-distance="1">Under 1 km</div>
+          <div class="filter-link" data-max-distance="2">Under 2 km</div>
+        </div>
+      </div>
+
+      <div>
+        <p class="text-xs uppercase tracking-widest font-mono mb-3" style="color: var(--navy-soft);">Rent per semester</p>
+        <div class="flex items-center gap-2">
+          <input id="min-rent" type="text" placeholder="Min" class="w-full">
+          <span style="color: var(--navy-soft);">–</span>
+          <input id="max-rent" type="text" placeholder="Max" class="w-full">
+        </div>
+      </div>
+
+      <div>
+        <p class="text-xs uppercase tracking-widest font-mono mb-3" style="color: var(--navy-soft);">Amenities</p>
+        <label class="flex items-center gap-2 text-sm mb-2" style="color: var(--navy-soft);"><input type="checkbox" class="amenity-filter w-4 h-4" value="Wi-Fi"> Wi-Fi included</label>
+        <label class="flex items-center gap-2 text-sm mb-2" style="color: var(--navy-soft);"><input type="checkbox" class="amenity-filter w-4 h-4" value="Private bathroom"> Private bathroom</label>
+        <label class="flex items-center gap-2 text-sm mb-2" style="color: var(--navy-soft);"><input type="checkbox" class="amenity-filter w-4 h-4" value="Backup power"> Backup power</label>
+      </div>
+    </aside>
+
+    <div id="hostel-grid" class="grid sm:grid-cols-2 gap-5">
+      <div class="col-span-full text-center text-sm" style="color: var(--navy-soft);">Loading hostels…</div>
+    </div>
+  </div>
+</main>
+
+<script src="js/api.js"></script>
+<script>
+renderCartBadge();
+
+const hostelState = { debounceTimer: null, maxDistance: '', query: '' };
+
+function escapeHtml(value) {
+  return String(value || '').replace(/[&<>"']/g, (character) => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  }[character]));
+}
+
+async function loadHostels() {
+  const grid = document.getElementById('hostel-grid');
+  try {
+    const params = new URLSearchParams();
+    if (hostelState.query) params.set('q', hostelState.query);
+    if (hostelState.maxDistance) params.set('max_distance_km', hostelState.maxDistance);
+    const minRent = document.getElementById('min-rent').value.replace(/,/g, '').trim();
+    const maxRent = document.getElementById('max-rent').value.replace(/,/g, '').trim();
+    if (minRent) params.set('min_rent', minRent);
+    if (maxRent) params.set('max_rent', maxRent);
+    document.querySelectorAll('.amenity-filter:checked').forEach((filter) => params.append('amenities', filter.value));
+    const sort = document.getElementById('sort-select').value;
+    if (sort !== 'nearest') params.set('sort', sort);
+    const hostels = await api(`/api/hostels?${params.toString()}`);
+    document.querySelector('h1 + p').lastChild.textContent = ` ${hostels.length} hostels, every one personally surveyed by Campusly`;
+    grid.innerHTML = hostels.length
+      ? hostels.map(renderHostelCard).join('')
+      : '<div class="col-span-full text-center text-sm" style="color: var(--navy-soft);">No hostels match your filters.</div>';
+    if (hostels.length) loadCardImages(grid);
+  } catch (error) {
+    grid.innerHTML = `<div class="col-span-full text-center text-sm" style="color: var(--navy-soft);">${escapeHtml(error.message || 'Could not load hostels.')}</div>`;
+  }
+}
+
+function reloadHostelsSoon() {
+  clearTimeout(hostelState.debounceTimer);
+  hostelState.debounceTimer = setTimeout(loadHostels, 300);
+}
+
+document.querySelector('input[placeholder="Search hostels by name or location..."]')?.addEventListener('input', (event) => {
+  hostelState.query = event.target.value.trim();
+  reloadHostelsSoon();
+});
+document.getElementById('sort-select').addEventListener('change', loadHostels);
+document.querySelectorAll('#distance-filters .filter-link').forEach((filter) => {
+  filter.addEventListener('click', () => {
+    hostelState.maxDistance = filter.dataset.maxDistance || '';
+    document.querySelectorAll('#distance-filters .filter-link').forEach((item) => item.classList.toggle('active', item === filter));
+    reloadHostelsSoon();
+  });
+});
+document.querySelectorAll('#min-rent, #max-rent, .amenity-filter').forEach((filter) => filter.addEventListener('change', reloadHostelsSoon));
+document.querySelectorAll('#min-rent, #max-rent').forEach((input) => input.addEventListener('input', reloadHostelsSoon));
+loadHostels();
+</script>
+</body>
+</html>

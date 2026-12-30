@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Campus Base — cart</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/dist/tabler-icons.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  :root {
+    --blue: #8ECAE6;
+    --blue-deep: #4FA9D6;
+    --navy: #023047;
+    --navy-soft: #0B4A66;
+    --gray: #E0E0E0;
+    --ink: #0B2635;
+  }
+  * { font-family: 'Inter', sans-serif; }
+  .font-display { font-family: 'Fraunces', serif; }
+  .font-mono { font-family: 'IBM Plex Mono', monospace; }
+  body { background: #FAFCFD; color: var(--ink); }
+  a, button { transition: all 0.15s ease; }
+  .focus-ring:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
+
+  .qty-btn {
+    width: 26px; height: 26px; border: 1px solid var(--gray); border-radius: 6px;
+    display: flex; align-items: center; justify-content: center; color: var(--navy);
+  }
+  .qty-btn:hover { background: #F0F4F6; }
+</style>
+</head>
+<body class="antialiased">
+
+<header class="sticky top-0 z-30 bg-white/90 backdrop-blur border-b" style="border-color: var(--gray);">
+  <div class="max-w-6xl mx-auto px-6 py-3 flex items-center justify-between gap-6">
+    <a href="landing-page.html" class="focus-ring flex items-center gap-2 shrink-0">
+      <img
+          src="campus-base-logo.jpeg"
+          alt="Campus Base — Student Hub & Marketplace"
+          class="h-11 sm:h-14 md:h-19 w-auto object-contain"
+        />
+      <span class="font-display text-lg font-medium hidden sm:block" style="color: var(--navy);">Campuse Base</span>
+    </a>
+    <nav class="hidden md:flex items-center gap-6 text-sm font-medium shrink-0" style="color: var(--navy-soft);">
+      
+      
+      <a href="landing-page.html#sell" class="focus-ring hover:opacity-70 flex items-center gap-1">
+        <i class="ti ti-tag" aria-hidden="true"></i> Sell
+      </a>
+    </nav>
+    <div class="flex items-center gap-3 shrink-0">
+       <a href="landing-page.html#marketplace" class="focus-ring hover:opacity-70">Marketplace</a>
+       <a href="landing-page.html#hostels" class="focus-ring hover:opacity-70">Hostels</a>
+      <a href="cart.html" class="focus-ring relative w-9 h-9 rounded-lg flex items-center justify-center border" style="border-color: var(--gray); color: var(--navy);" aria-label="View cart">
+        <i class="bi bi-cart4"></i>
+        <span class="cart-badge">2</span>
+      </a>
+      <button class="focus-ring flex items-center gap-2 pl-1 pr-3 py-1 rounded-full" style="border: 1px solid var(--gray);" aria-label="Account menu">
+        <span class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-medium text-white" style="background: var(--navy);"><i class="bi bi-person-fill-check"></i></span>
+        <span class="text-sm font-medium hidden sm:block" style="color: var(--navy);">Menu</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="max-w-6xl mx-auto px-6 py-10">
+  <h1 class="font-display text-3xl font-medium mb-8" style="color: var(--navy);">cart</h1>
+
+  <div class="grid lg:grid-cols-[1fr_320px] gap-8 items-start">
+
+    <div class="bg-white rounded-2xl" style="border: 1px solid var(--gray);">
+      <div class="flex items-center gap-3 px-6 py-4 border-b" style="border-color: var(--gray);">
+        <input type="checkbox" checked class="w-4 h-4">
+        <span id="cart-count" class="text-sm font-medium" style="color: var(--navy);">0 items in your cart</span>
+      </div>
+      <div id="cart-items" class="divide-y" style="border-color: var(--gray);"></div>
+    </div>
+
+    <div class="bg-white rounded-2xl p-6 sticky top-20" style="border: 1px solid var(--gray);">
+      <p class="text-sm font-medium mb-4" style="color: var(--navy);">Order summary</p>
+
+      <div class="space-y-3 text-sm mb-4">
+        <div class="flex justify-between">
+          <span style="color: var(--navy-soft);">Items (<span id="items-count">0</span>)</span>
+          <span id="items-total" class="font-mono" style="color: var(--ink);">0 UGX</span>
+        </div>
+        <div class="flex justify-between">
+          <span style="color: var(--navy-soft);">Platform commission (2%)</span>
+          <span id="commission-amount" class="font-mono" style="color: var(--ink);">0 UGX</span>
+        </div>
+      </div>
+
+      <div class="border-t pt-4 mb-5 flex justify-between items-baseline" style="border-color: var(--gray);">
+        <span class="text-sm font-medium" style="color: var(--navy);">Total</span>
+        <span id="total-amount" class="font-mono text-lg font-medium" style="color: var(--navy);">0 UGX</span>
+      </div>
+
+      <button id="proceed-checkout" class="focus-ring w-full py-3 rounded-lg text-white font-medium text-sm mb-3" style="background: var(--navy);">
+        Proceed to checkout
+      </button>
+
+      <p id="wallet-balance" class="text-xs flex items-center gap-1.5" style="color: var(--navy-soft);">
+        <i class="ti ti-wallet text-sm" aria-hidden="true"></i> Wallet balance: —
+      </p>
+    </div>
+
+  </div>
+</main>
+
+<script src="js/api.js"></script>
+<script src="js/ui-feedback.js"></script>
+<script>
+function renderCartPage() {
+  renderCartBadge();
+  const itemsEl = document.getElementById('cart-items');
+  const cart = getCart();
+  if (!cart.length) {
+    itemsEl.innerHTML = '<div class="p-6 text-center text-sm" style="color: var(--navy-soft);">Your cart is empty. <a href="marketplace.html" class="underline">Browse the marketplace</a>.</div>';
+    document.getElementById('cart-count').textContent = '0 items in your cart';
+    document.getElementById('items-count').textContent = '0';
+    document.getElementById('items-total').textContent = '0 UGX';
+    document.getElementById('commission-amount').textContent = '0 UGX';
+    document.getElementById('total-amount').textContent = '0 UGX';
+    return;
+  }
+
+  document.getElementById('cart-count').textContent = `${cart.reduce((s,i)=>s+Number(i.quantity||0),0)} items in your cart`;
+  const rows = cart.map(item => {
+    const productImage = item.image_url ? `${API_BASE}${item.image_url}` : null;
+    const imageMarkup = productImage
+      ? `<img src="${productImage}" alt="${item.title || 'Product'}" class="w-full h-full object-cover rounded-lg block" />`
+      : `<i class="ti ti-box text-2xl" style="color: var(--navy);" aria-hidden="true"></i>`;
+
+    return `
+      <div class="flex gap-4 px-6 py-5" data-id="${item.id}">
+        <input type="checkbox" checked class="w-4 h-4 mt-2">
+        <div class="w-20 h-20 rounded-lg overflow-hidden flex items-center justify-center shrink-0" style="background: #E6F1FB;">
+          ${imageMarkup}
+        </div>
+        <div class="flex-1">
+          <p class="text-sm font-medium mb-1" style="color: var(--ink);">${item.title}</p>
+          <p class="text-xs mb-3" style="color: var(--navy-soft);">Sold by ${item.seller_name || ''}</p>
+          <div class="flex items-center gap-4">
+            <div class="flex items-center gap-2">
+              <button class="qty-btn decrease" aria-label="Decrease quantity">−</button>
+              <span class="text-sm w-4 text-center qty">${item.quantity}</span>
+              <button class="qty-btn increase" aria-label="Increase quantity">+</button>
+            </div>
+            <button class="focus-ring text-xs save-later" style="color: var(--blue-deep);">Save for later</button>
+            <button class="focus-ring text-xs remove-item" style="color: var(--navy-soft);">Remove</button>
+          </div>
+        </div>
+        <p class="font-mono text-sm font-medium" style="color: var(--navy);">${formatMoney(item.price)}</p>
+      </div>`;
+  }).join('');
+
+  itemsEl.innerHTML = rows;
+
+  // bind
+  itemsEl.querySelectorAll('.decrease').forEach(btn => btn.addEventListener('click', (e) => {
+    const row = e.target.closest('[data-id]');
+    const id = row.dataset.id; const qtyEl = row.querySelector('.qty');
+    const next = Math.max(1, Number(qtyEl.textContent) - 1);
+    updateCartItem(id, next); renderCartPage();
+  }));
+  itemsEl.querySelectorAll('.increase').forEach(btn => btn.addEventListener('click', (e) => {
+    const row = e.target.closest('[data-id]');
+    const id = row.dataset.id; const qtyEl = row.querySelector('.qty');
+    const next = Math.max(1, Number(qtyEl.textContent) + 1);
+    updateCartItem(id, next); renderCartPage();
+  }));
+  itemsEl.querySelectorAll('.remove-item').forEach(btn => btn.addEventListener('click', (e) => {
+    const row = e.target.closest('[data-id]');
+    removeCartItem(row.dataset.id); renderCartPage();
+  }));
+
+  const itemsTotal = cart.reduce((s,i)=>s + Number(i.price||0) * Number(i.quantity||0),0);
+  const commission = Math.round(itemsTotal * 0.02);
+  const total = itemsTotal + commission;
+  document.getElementById('items-count').textContent = String(cart.reduce((s,i)=>s+Number(i.quantity||0),0));
+  document.getElementById('items-total').textContent = formatMoney(itemsTotal);
+  document.getElementById('commission-amount').textContent = formatMoney(commission);
+  document.getElementById('total-amount').textContent = formatMoney(total);
+
+  // wallet balance (best-effort)
+  api('/api/wallet').then(data => {
+    const bal = data && (data.balance || data.amount || data.available) ? (data.balance || data.amount || data.available) : null;
+    document.getElementById('wallet-balance').textContent = bal ? `\u20A6 ${bal} UGX` : 'Wallet balance: —';
+  }).catch(()=>{});
+}
+
+document.getElementById('proceed-checkout').addEventListener('click', () => {
+  window.location.href = 'checkout.html';
+});
+
+async function initCartPage() {
+  await requireAuth();
+  renderCartPage();
+}
+
+initCartPage();
+</script>
+
+</body>
+</html>

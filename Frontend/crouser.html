@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Carousel Demo</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen">
+
+  <!-- Carousel Container -->
+  <div class="swiper mySwiper w-full max-w-4xl h-64 rounded-lg overflow-hidden shadow-lg">
+    <div class="swiper-wrapper">
+      <div class="swiper-slide">
+        <img src="https://picsum.photos/id/1015/800/400" class="w-full h-full object-cover" alt="Deal 1">
+      </div>
+      <div class="swiper-slide">
+        <img src="https://picsum.photos/id/1016/800/400" class="w-full h-full object-cover" alt="Deal 2">
+      </div>
+      <div class="swiper-slide">
+        <img src="https://picsum.photos/id/1018/800/400" class="w-full h-full object-cover" alt="Deal 3">
+      </div>
+    </div>
+    <!-- Pagination & Navigation -->
+    <div class="swiper-pagination"></div>
+    <div class="swiper-button-prev"></div>
+    <div class="swiper-button-next"></div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script>
+    new Swiper(".mySwiper", {
+      loop: true,
+      autoplay: { delay: 3000 },
+      pagination: { el: ".swiper-pagination", clickable: true },
+      navigation: { nextEl: ".swiper-button-next", prevEl: ".swiper-button-prev" },
+      effect: "slide",
+      speed: 800
+    });
+  </script>
+</body>
+</html>
