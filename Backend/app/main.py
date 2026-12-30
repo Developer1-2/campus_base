@@ -44,12 +44,12 @@ os.makedirs(uploads_path, exist_ok=True)
 app.mount("/uploads", StaticFiles(directory=uploads_path), name="uploads")
 
 #Serve the frontend
-frontend_path = os.path.join(os.path.dirname(__file__), "..", "..", "frontend")
+frontend_path = os.path.join(os.path.dirname(__file__), "..", "..", "Frontend")
 @app.get("/")
 def home():
     return FileResponse(os.path.join(frontend_path, "landing-page.html"))
 
-app.mount("/", StaticFiles(directory=frontend_path, html=True), name="frontend")
+app.mount("/", StaticFiles(directory=frontend_path, html=True), name="Frontend")
 if __name__ == "__main__":
     import uvicorn
     uvicorn.run(app, host="localhost", port=8000)
